@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Raphaël Bierlaire">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://bierlaireraphael.fr/">
-  <meta property="og:title" content="Raphaël Bierlaire · BTS SIO, option SLAM">
+  <meta property="og:title" content="Raphaël Bierlaire, BTS SIO option SLAM">
   <meta property="og:description" content="Développement, avec une préférence pour les systèmes embarqués. Projets en Python, PHP, C# et ESP32.">
   <meta property="og:image" content="https://bierlaireraphael.fr/images/apercu.png">
   <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231e8a57%22/%3E%3Cpath%20d%3D%22M7.5%2022%20A9.5%209.5%200%201%201%2024.5%2022%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2018%20L22%2011%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222.4%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #fafaf7;
+      --bg: #ffffff;
       --surface: #ffffff;
       --text: #171a17;
       --muted: #5d655f;
@@ -54,7 +54,7 @@
     /* Navigation */
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(250, 250, 247, .85);
+      background: rgba(255, 255, 255, .9);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid transparent;
@@ -142,16 +142,9 @@
 
     /* Sections */
     section { padding: 80px 0; }
-    .label {
-      font-family: var(--mono); font-size: 13px; color: var(--accent);
-      letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px;
-    }
     h2 { font-size: clamp(30px, 4.5vw, 42px); letter-spacing: -.03em; line-height: 1.15; margin: 0 0 32px; }
     h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -.01em; }
 
-    /* Apparition au défilement */
-    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
-    .js .reveal.visible { opacity: 1; transform: none; }
 
     /* À propos */
     .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
@@ -180,22 +173,18 @@
     .group-head h3 { font-size: 21px; margin: 0; }
     .group-head p { margin: 0; color: var(--muted); font-size: 15px; }
 
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .projects { display: grid; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex; flex-direction: column;
+      display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start;
+      padding: 28px 0; border-top: 1px solid var(--line);
     }
-    .js .card.reveal { transition: opacity .8s ease, transform .8s ease, box-shadow .3s ease, border-color .3s ease; }
-    .card:hover { box-shadow: 0 18px 40px -24px rgba(23, 60, 40, .4); border-color: #cfe3d7; }
+    .card:first-child { border-top: 0; padding-top: 8px; }
 
     /* Vignette : 16/10, agrandissable au clic quand c'est une image */
     .thumb {
       position: relative; display: block; width: 100%;
       aspect-ratio: 16 / 10; overflow: hidden;
-      background: #f2f5f1; border: 0; border-bottom: 1px solid var(--line); padding: 0;
+      background: #f2f5f1; border: 1px solid var(--line); border-radius: 10px; padding: 0;
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .5s ease; }
     .thumb svg { width: 100%; height: 100%; }
@@ -215,36 +204,16 @@
     .thumb.zoom:hover img, .thumb.zoom:focus-visible img { transform: scale(1.06); }
     .thumb.zoom:hover .zoom-hint, .thumb.zoom:focus-visible .zoom-hint { background: var(--accent); transform: translateY(-2px); }
 
-    .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body { display: flex; flex-direction: column; gap: 10px; }
     .card-head { display: flex; flex-direction: column; gap: 2px; }
-    .card-head h3 { font-size: 18px; margin: 0; }
+    .card-head h3 { font-size: 20px; margin: 0; }
     .status { font-family: var(--mono); font-size: 12px; color: var(--accent); }
 
-    /* Description : 3 lignes, s'agrandit au survol (ou via « Lire la suite » sur écran tactile) */
-    .desc { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .desc.clamped {
-      max-height: calc(1.55em * 3); overflow: hidden;
-      -webkit-mask-image: linear-gradient(#000 55%, transparent);
-              mask-image: linear-gradient(#000 55%, transparent);
-      transition: max-height .4s ease;
-    }
-    .desc.clamped.open { max-height: var(--full, 40em); -webkit-mask-image: none; mask-image: none; }
-    @media (hover: hover) and (pointer: fine) {
-      .card:hover .desc.clamped, .card:focus-within .desc.clamped {
-        max-height: var(--full, 40em); -webkit-mask-image: none; mask-image: none;
-        transition-delay: .12s;
-      }
-    }
-    .more {
-      align-self: flex-start; margin-top: -4px; padding: 0;
-      background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600;
-      color: var(--accent); cursor: pointer;
-    }
-    @media (hover: hover) and (pointer: fine) { .more { display: none; } }
+    .desc { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
     .tags li { font-family: var(--mono); font-size: 12px; color: var(--muted); background: #f2f4f1; padding: 3px 9px; border-radius: 6px; }
-    .card-link { font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; margin-top: auto; }
+    .card-link { align-self: flex-start; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
     .card-link:hover { text-decoration: underline; }
 
     /* Aperçu en grand */
@@ -296,9 +265,9 @@
     .timeline ul li::before { display: none; }
 
     /* Compétences */
-    .skills { columns: 3; column-gap: 20px; }
-    .skill-box { break-inside: avoid; margin-bottom: 20px; }
-    .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .skills { columns: 3; column-gap: 40px; }
+    .skill-box { break-inside: avoid; margin-bottom: 32px; }
+    .skill-box { padding-top: 14px; border-top: 1px solid var(--line); }
     .skill-box h3 { font-size: 16px; margin-bottom: 14px; }
     .lang { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
     .lang li { display: flex; justify-content: space-between; gap: 12px; }
@@ -316,7 +285,7 @@
     /* Mobile */
     @media (max-width: 860px) {
       .about, .timeline-grid { grid-template-columns: 1fr; gap: 40px; }
-      .projects { grid-template-columns: repeat(2, 1fr); }
+      .card { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; }
       .skills { columns: 2; }
     }
     @media (max-width: 640px) {
@@ -331,13 +300,7 @@
       nav ul a.nav-cta { margin-top: 4px; text-align: center; }
       .haut { right: 14px; bottom: 14px; width: 42px; height: 42px; }
       section { padding: 64px 0; }
-      .projects {
-        display: flex; gap: 14px; overflow-x: auto; align-items: flex-start;
-        scroll-snap-type: x mandatory; scrollbar-width: none;
-        margin: 0 -16px; padding: 4px 16px 12px; scroll-padding: 0 16px;
-      }
-      .projects::-webkit-scrollbar { display: none; }
-      .projects .card { flex: 0 0 84%; scroll-snap-align: start; }
+      .card { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
       .skills { columns: 1; }
       .tagline { font-size: 18px; }
     }
@@ -346,7 +309,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
-      .js .reveal, .js .after-type, .js header { opacity: 1; transform: none; }
+      .js .after-type, .js header { opacity: 1; transform: none; }
       .js .name { clip-path: none; letter-spacing: inherit; }
     }
   </style>
@@ -387,10 +350,9 @@
     <!-- À propos -->
     <section id="apropos">
       <div class="wrap">
-        <p class="label reveal">À propos</p>
-        <h2 class="reveal">Un parcours à part, un objectif clair.</h2>
+                <h2>À propos</h2>
         <div class="about">
-          <div class="reveal">
+          <div>
             <p class="lead">Je ne suis pas arrivé en BTS SIO avec un plan tout tracé. C'est là que j'ai compris que ma passion pouvait devenir mon métier.</p>
             <p>Après un bac général mention Bien, j'ai pris une année de césure comme créateur de contenu. J'y ai appris à m'organiser, à communiquer et à mener des projets jusqu'au bout.</p>
             <p>Je suis ensuite entré en BTS SIO sans savoir exactement ce que je voulais en faire. Ce sont les compétences acquises en cours qui m'ont montré ce dont j'étais capable : programmer, concevoir une base de données, mettre un service en ligne. Une fois ces outils en main, j'ai pu m'attaquer à ce qui me passionnait déjà.</p>
@@ -398,7 +360,7 @@
             <p>À force d'analyser des données produites par d'autres, j'ai eu envie de produire les miennes. J'ai monté un boîtier à base d'ESP32 qui lit le bus CAN de ma voiture par la prise OBD-II. Pour la première fois, je ne lisais plus seulement les données : j'avais écrit le programme et assemblé la machine qui les produit.</p>
             <p>Aujourd'hui je sais où je vais : le développement, et en priorité sur systèmes embarqués. Je m'en donne les moyens, projet après projet.</p>
           </div>
-          <div class="about-side reveal">
+          <div class="about-side">
             <div>
               <p class="side-title">Mes atouts</p>
               <ul class="chips green">
@@ -432,16 +394,15 @@
     <!-- Projets -->
     <section id="projets">
       <div class="wrap">
-        <p class="label reveal">Projets</p>
-        <h2 class="reveal">Ce que j'ai construit.</h2>
+                <h2>Projets</h2>
 
         <div class="project-group">
-          <div class="group-head reveal">
+          <div class="group-head">
             <h3>Projets personnels</h3>
             <p>Réalisés sur mon temps libre, par passion.</p>
           </div>
           <div class="projects">
-          <article class="card reveal">
+          <article class="card">
             <button type="button" class="thumb zoom" data-gallery="[{&quot;src&quot;: &quot;images/gif_projet_asseto.gif&quot;, &quot;cap&quot;: &quot;Deux tours comparés sur la distance, avec un curseur relié aux graphiques et à la carte du circuit&quot;}]" aria-label="Agrandir la capture du projet Télémétrie Assetto Corsa">
               <img src="images/gif_projet_asseto.gif" alt="Animation de l&#x27;outil : comparaison de deux tours sur le circuit de Spa et carte colorée selon le temps perdu" loading="lazy">
               <span class="zoom-hint" aria-hidden="true">Agrandir</span>
@@ -451,12 +412,11 @@
                 <h3>Télémétrie Assetto Corsa</h3>
               </div>
               <p class="desc">Analyse de mes propres tours en simulation à partir des données du jeu. Comparaison de deux tours sur la distance : écart cumulé, vitesse, frein, accélérateur et régime moteur, plus une carte du circuit colorée selon le temps perdu ou gagné tous les 100 m. L'outil est interactif : un curseur se déplace le long du tour, et le survol d'un virage sur la carte affiche les données des deux tours à cet endroit.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Analyse de données</li></ul>
-              <a class="card-link" href="https://github.com/Waaallyy/Lap_Comparator" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              <a class="card-link" href="https://github.com/Waaallyy/Lap_Comparator" target="_blank" rel="noopener">Voir sur GitHub</a>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <div class="thumb">
               <svg viewBox="0 0 320 180" role="img" aria-label="Visuel : deux courbes de vitesse superposées">
                 <rect width="320" height="180" fill="#f2f5f1"/>
@@ -472,12 +432,11 @@
                 <h3>Comparateur de télémétrie F1</h3>
               </div>
               <p class="desc">Application web pour comparer la télémétrie de deux pilotes de F1 sur n'importe quel Grand Prix, à partir de données réelles : vitesse, accélérateur, frein, régime, rapports, carte du circuit colorée selon la vitesse. Depuis le 15 octobre 2026, l'accès aux vraies données de la F1 est devenu payant : l'application tourne toujours, sur les sessions déjà enregistrées en local.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>Python</li><li>Streamlit</li><li>FastF1</li><li>Matplotlib</li></ul>
-              <a class="card-link" href="https://github.com/Waaallyy/mini_telemetrieF1" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              <a class="card-link" href="https://github.com/Waaallyy/mini_telemetrieF1" target="_blank" rel="noopener">Voir sur GitHub</a>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <div class="thumb">
               <svg viewBox="0 0 320 180" role="img" aria-label="Visuel : trames de données circulant sur un bus">
                 <rect width="320" height="180" fill="#f2f5f1"/>
@@ -503,7 +462,6 @@
                 <h3>Télémétrie de ma voiture</h3>
               </div>
               <p class="desc">Un boîtier fait maison qui lit les données de ma voiture sur le bus CAN, par la prise OBD-II, à l'aide d'un ESP32 et d'un transceiver CAN. Un programme Python les récupère ensuite pour les afficher et les analyser, comme en sport automobile.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>ESP32</li><li>Bus CAN</li><li>OBD-II</li><li>Python</li><li>Systèmes embarqués</li></ul>
             </div>
           </article>
@@ -511,28 +469,27 @@
         </div>
 
         <div class="project-group">
-          <div class="group-head reveal">
+          <div class="group-head">
             <h3>Projets d'études</h3>
             <p>Réalisés dans le cadre du BTS SIO.</p>
           </div>
           <div class="projects">
-          <article class="card reveal">
+          <article class="card">
             <button type="button" class="thumb zoom" data-gallery="[{&quot;src&quot;: &quot;images/cyber4all-lecon.webp&quot;, &quot;cap&quot;: &quot;Page leçon (ma partie) : contenu rédigé en Markdown, fil d&#x27;Ariane, sommaire du thème et menu des thèmes&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-lecons.webp&quot;, &quot;cap&quot;: &quot;Gestion des leçons (ma partie) : liste triable, auteur, dates et actions&quot;}, {&quot;src&quot;: &quot;images/cyber4all-form-lecon.webp&quot;, &quot;cap&quot;: &quot;Formulaire de leçon (ma partie) : saisie en Markdown avec aide-mémoire et activation&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-questions.webp&quot;, &quot;cap&quot;: &quot;Gestion des questions (ma partie) : filtre par thème, quiz rattachés et bonne réponse&quot;}, {&quot;src&quot;: &quot;images/cyber4all-quiz-jeu.webp&quot;, &quot;cap&quot;: &quot;Quiz Vrai / Faux, réalisé par mon binôme : questions appuyées sur un extrait de code&quot;}, {&quot;src&quot;: &quot;images/cyber4all-quiz-corrige.webp&quot;, &quot;cap&quot;: &quot;Quiz corrigé, réalisé par mon binôme : score et explication question par question&quot;}]" aria-label="Voir les 6 captures du projet Cyber4All">
               <img src="images/cyber4all-lecon-vignette.webp" alt="Page leçon de Cyber4All avec le menu des thèmes ouvert" loading="lazy">
               <span class="zoom-hint" aria-hidden="true">6 captures</span>
             </button>
             <div class="card-body">
               <div class="card-head">
-                <span class="status">2e année · En binôme</span>
+                <span class="status">2e année, en binôme</span>
                 <h3>Cyber4All</h3>
               </div>
               <p class="desc">Projet commun à toute la promo SLAM : une plateforme de sensibilisation à la cybersécurité (glossaire, votes, contributions). Sur la branche du groupe B, nous avons ajouté un espace d'apprentissage avec thèmes, leçons, quiz et interface d'administration. Ma part : la page leçon, avec un rendu Markdown protégé contre les failles XSS et la navigation entre les leçons d'un thème.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>PHP</li><li>CodeIgniter 4</li><li>MySQL</li><li>JavaScript</li><li>Git</li></ul>
-              <a class="card-link" href="https://github.com/arthreto/cyber4All/tree/Groupe-B" target="_blank" rel="noopener">Voir la branche sur GitHub →</a>
+              <a class="card-link" href="https://github.com/arthreto/cyber4All/tree/Groupe-B" target="_blank" rel="noopener">Voir la branche sur GitHub</a>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <div class="thumb">
               <svg viewBox="0 0 320 180" role="img" aria-label="Visuel : deux joueurs face à face avec leur score">
                 <rect width="320" height="180" fill="#f2f5f1"/>
@@ -550,29 +507,27 @@
             </div>
             <div class="card-body">
               <div class="card-head">
-                <span class="status">1re année · En binôme</span>
+                <span class="status">1re année, en binôme</span>
                 <h3>Quizz Battle</h3>
               </div>
               <p class="desc">Application de bureau où deux joueurs s'affrontent sur un quiz : choix du thème et de la difficulté, cinq questions chacun à tour de rôle, comptes joueurs avec statistiques et panneau d'administration. Ma part : la bibliothèque de classes métier et d'accès aux données (CRUD), la connexion à la base, la gestion des comptes, le déroulement d'une partie et l'écran de fin de jeu.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>C#</li><li>.NET</li><li>WinForms</li><li>MySQL</li><li>Git</li></ul>
-              <a class="card-link" href="https://github.com/SuperrTatane/quizz_battle" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              <a class="card-link" href="https://github.com/SuperrTatane/quizz_battle" target="_blank" rel="noopener">Voir sur GitHub</a>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <button type="button" class="thumb zoom" data-gallery="[{&quot;src&quot;: &quot;images/summit-reservation.webp&quot;, &quot;cap&quot;: &quot;Réservation : nombre de personnes, places disponibles et calcul du total&quot;}, {&quot;src&quot;: &quot;images/summit-destinations.webp&quot;, &quot;cap&quot;: &quot;Liste des destinations, chargée depuis la base de données&quot;}, {&quot;src&quot;: &quot;images/summit-voyage.webp&quot;, &quot;cap&quot;: &quot;Fiche d&#x27;un sommet : caractéristiques et présentation&quot;}, {&quot;src&quot;: &quot;images/summit-panier.webp&quot;, &quot;cap&quot;: &quot;Panier du client : historique des réservations et remboursement&quot;}, {&quot;src&quot;: &quot;images/summit-admin.webp&quot;, &quot;cap&quot;: &quot;Espace administrateur : modification d&#x27;un voyage, images comprises&quot;}]" aria-label="Voir les 5 captures du projet Summit Explorers">
               <img src="images/summit-reservation-vignette.webp" alt="Page de réservation de Summit Explorers : choix du nombre de personnes et calcul du total" loading="lazy">
               <span class="zoom-hint" aria-hidden="true">5 captures</span>
             </button>
             <div class="card-body">
               <div class="card-head">
-                <span class="status">1re année · Individuel</span>
+                <span class="status">1re année, individuel</span>
                 <h3>Summit Explorers</h3>
               </div>
               <p class="desc">Site de réservation de voyages vers les plus hauts sommets du monde (K2, Mont Blanc, Everest). Comptes utilisateurs, réservations avec historique et espace d'administration pour gérer les voyages et les clients. Base MySQL avec requêtes préparées et mots de passe hachés.</p>
-              <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li></ul>
-              <a class="card-link" href="https://github.com/Waaallyy/SummitExplorers" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              <a class="card-link" href="https://github.com/Waaallyy/SummitExplorers" target="_blank" rel="noopener">Voir sur GitHub</a>
             </div>
           </article>
           </div>
@@ -583,10 +538,9 @@
     <!-- Parcours -->
     <section id="parcours">
       <div class="wrap">
-        <p class="label reveal">Parcours</p>
-        <h2 class="reveal">Expériences et formations.</h2>
+                <h2>Parcours</h2>
         <div class="timeline-grid">
-          <div class="reveal">
+          <div>
             <h3 style="margin-bottom:24px">Expériences</h3>
             <ol class="timeline">
               <li>
@@ -610,7 +564,7 @@
               </li>
             </ol>
           </div>
-          <div class="reveal">
+          <div>
             <h3 style="margin-bottom:24px">Formation</h3>
             <ol class="timeline">
               <li>
@@ -632,8 +586,7 @@
     <!-- Compétences -->
     <section id="competences">
       <div class="wrap">
-        <p class="label reveal">Compétences</p>
-        <h2 class="reveal">Ce que je sais faire.</h2>
+                <h2>Compétences</h2>
         <!-- Logos des technologies : fichiers SVG dans images/logos/ (nom du fichier = nom dans le src).
              Sources : Devicon (MIT), Simple Icons (CC0) pour VMware et FortiGate.
              sql.svg et wamp.svg sont des icônes génériques dessinées pour le site : SQL est un langage
@@ -641,23 +594,23 @@
              Pour en ajouter un : déposer images/logos/<nom>.svg et reprendre la même balise <img class="logo-tech">.
              Si un fichier manque, onerror retire l'image et la pastille s'affiche en texte seul. -->
         <div class="skills">
-          <div class="skill-box reveal">
+          <div class="skill-box">
             <h3>Langages</h3>
             <ul class="chips"><li><img class="logo-tech" src="images/logos/python.svg" alt="" width="18" height="18" onerror="this.remove()">Python</li><li><img class="logo-tech" src="images/logos/php.svg" alt="" width="18" height="18" onerror="this.remove()">PHP</li><li><img class="logo-tech" src="images/logos/csharp.svg" alt="" width="18" height="18" onerror="this.remove()">C#</li><li><img class="logo-tech" src="images/logos/sql.svg" alt="" width="18" height="18" onerror="this.remove()">SQL</li><li><img class="logo-tech" src="images/logos/html.svg" alt="" width="18" height="18" onerror="this.remove()">HTML</li><li><img class="logo-tech" src="images/logos/css.svg" alt="" width="18" height="18" onerror="this.remove()">CSS</li></ul>
           </div>
-          <div class="skill-box reveal">
+          <div class="skill-box">
             <h3>Bases de données</h3>
             <ul class="chips"><li><img class="logo-tech" src="images/logos/mysql.svg" alt="" width="18" height="18" onerror="this.remove()">MySQL</li><li><img class="logo-tech" src="images/logos/mariadb.svg" alt="" width="18" height="18" onerror="this.remove()">MariaDB</li></ul>
           </div>
-          <div class="skill-box reveal">
+          <div class="skill-box">
             <h3>Environnements</h3>
             <ul class="chips"><li><img class="logo-tech" src="images/logos/vscode.svg" alt="" width="18" height="18" onerror="this.remove()">VS Code</li><li><img class="logo-tech" src="images/logos/visual-studio.svg" alt="" width="18" height="18" onerror="this.remove()">Visual Studio Community</li><li><img class="logo-tech" src="images/logos/phpstorm.svg" alt="" width="18" height="18" onerror="this.remove()">PhpStorm</li><li><img class="logo-tech" src="images/logos/git.svg" alt="" width="18" height="18" onerror="this.remove()">Git</li><li><img class="logo-tech" src="images/logos/github.svg" alt="" width="18" height="18" onerror="this.remove()">GitHub</li><li><img class="logo-tech" src="images/logos/arduino.svg" alt="" width="18" height="18" onerror="this.remove()">Arduino IDE</li><li><img class="logo-tech" src="images/logos/datagrip.svg" alt="" width="18" height="18" onerror="this.remove()">DataGrip</li><li><img class="logo-tech" src="images/logos/wamp.svg" alt="" width="18" height="18" onerror="this.remove()">WAMP</li></ul>
           </div>
-          <div class="skill-box reveal">
+          <div class="skill-box">
             <h3>Systèmes et réseau</h3>
             <ul class="chips"><li><img class="logo-tech" src="images/logos/linux.svg" alt="" width="18" height="18" onerror="this.remove()">Linux</li><li><img class="logo-tech" src="images/logos/docker.svg" alt="" width="18" height="18" onerror="this.remove()">Docker</li><li><img class="logo-tech" src="images/logos/vmware.svg" alt="" width="18" height="18" onerror="this.remove()">VMware</li><li><img class="logo-tech" src="images/logos/fortigate.svg" alt="" width="18" height="18" onerror="this.remove()">FortiGate</li></ul>
           </div>
-          <div class="skill-box reveal">
+          <div class="skill-box">
             <h3>Langues</h3>
             <ul class="lang">
               <li>Français <span>Langue maternelle</span></li>
@@ -672,10 +625,9 @@
     <!-- Contact -->
     <section id="contact" class="contact">
       <div class="wrap">
-        <p class="label reveal">Contact</p>
-        <h2 class="reveal">Travaillons ensemble.</h2>
-        <p class="reveal">Je suis ouvert aux stages et à l'alternance en développement, avec une préférence pour l'embarqué. N'hésitez pas à me contacter.</p>
-        <div class="actions reveal">
+                <h2>Me contacter</h2>
+        <p>Je suis ouvert aux stages et à l'alternance en développement, avec une préférence pour l'embarqué. N'hésitez pas à me contacter.</p>
+        <div class="actions">
           <a href="mailto:bierlaire.raphael.pro@gmail.com" class="btn primary">bierlaire.raphael.pro@gmail.com</a>
           <a href="https://www.linkedin.com/in/rapha%C3%ABl-bierlaire-264b15406/" class="btn icone" target="_blank" rel="noopener" aria-label="Mon profil LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
           <a href="https://github.com/Waaallyy" class="btn icone" target="_blank" rel="noopener" aria-label="Mon compte GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
@@ -729,56 +681,11 @@
         }, 200);
       }
 
-      // 2. Les sections apparaissent au défilement
-      var items = document.querySelectorAll('.reveal');
-      if (reduced || !('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('visible'); });
-      } else {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        items.forEach(function (el) { observer.observe(el); });
-      }
-
       // 3. Bordure sous la navigation une fois qu'on a défilé
       var header = document.getElementById('top');
       window.addEventListener('scroll', function () {
         header.classList.toggle('scrolled', window.scrollY > 10);
       }, { passive: true });
-      // 4. Projets : description repliée sur 3 lignes, dépliable
-      var descs = document.querySelectorAll('.desc');
-      function measure() {
-        descs.forEach(function (d) {
-          var wasClamped = d.classList.contains('clamped');
-          d.classList.remove('clamped');
-          var full = d.scrollHeight;
-          var lines = parseFloat(getComputedStyle(d).lineHeight) * 3;
-          var needs = full > lines + 4;
-          d.style.setProperty('--full', full + 'px');
-          d.classList.toggle('clamped', needs);
-          var btn = d.nextElementSibling;
-          if (btn && btn.classList.contains('more')) btn.hidden = !needs;
-          if (!needs) d.classList.remove('open');
-          void wasClamped;
-        });
-      }
-      measure();
-      var rt;
-      window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 150); });
-      document.querySelectorAll('.more').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var d = btn.previousElementSibling;
-          var open = d.classList.toggle('open');
-          btn.setAttribute('aria-expanded', open);
-          btn.textContent = open ? 'Réduire' : 'Lire la suite';
-        });
-      });
-
       // 5. Captures : galerie en grand au clic (flèches, clavier, glissement)
       var lb = document.getElementById('lightbox');
       var lbImg = lb.querySelector('img');
