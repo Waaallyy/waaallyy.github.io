@@ -4,7 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raphaël Bierlaire</title>
-  <meta name="description" content="Portfolio de Raphaël Bierlaire, étudiant en BTS SIO (option SLAM) ouvert aux stages et à l’alternance. Data, télémétrie et systèmes embarqués.">
+  <meta name="description" content="Portfolio de Raphaël Bierlaire, étudiant en BTS SIO (option SLAM) ouvert aux stages et à l’alternance. Développement, avec une préférence pour l’embarqué, et télémétrie automobile.">
+  <link rel="canonical" href="https://bierlaireraphael.fr/">
+
+  <!-- Aperçu affiché quand le lien est partagé (LinkedIn, Discord, WhatsApp, Slack…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raphaël Bierlaire">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://bierlaireraphael.fr/">
+  <meta property="og:title" content="Raphaël Bierlaire · BTS SIO, option SLAM">
+  <meta property="og:description" content="Développement, avec une préférence pour les systèmes embarqués. Projets en Python, PHP, C# et ESP32.">
+  <meta property="og:image" content="https://bierlaireraphael.fr/images/apercu.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raphaël Bierlaire, étudiant en BTS SIO option SLAM">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231e8a57%22/%3E%3Cpath%20d%3D%22M7.5%2022%20A9.5%209.5%200%201%201%2024.5%2022%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2018%20L22%2011%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222.4%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
   <style>
     :root {
@@ -51,24 +66,39 @@
     .logo { display: flex; }
     .logo svg { width: 32px; height: 32px; transition: transform .3s ease; }
     .logo:hover svg { transform: rotate(-8deg) scale(1.06); }
-    nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
-    nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s, background .2s; }
     nav ul a:hover { color: var(--accent); }
+    nav ul a.nav-cta { color: var(--accent); background: var(--accent-soft); padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+    nav ul a.nav-cta:hover { background: #d5ecdf; }
+
+    /* Bouton hamburger (téléphone) */
+    .burger { display: none; position: relative; width: 42px; height: 42px; padding: 0; flex: none;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+    .burger span { position: absolute; left: 11px; width: 18px; height: 2px; border-radius: 2px; background: var(--text);
+      transition: transform .25s ease, opacity .2s ease; }
+    .burger span:nth-child(1) { top: 14px; }
+    .burger span:nth-child(2) { top: 20px; }
+    .burger span:nth-child(3) { top: 26px; }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Flèche de retour en haut */
+    .haut { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: var(--text);
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .5);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s, color .2s, border-color .2s; }
+    .haut.visible { opacity: 1; visibility: visible; transform: none; }
+    .haut:hover, .haut:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    .haut svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
 
     /* Hero */
     .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; padding: 48px 0; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 14px; color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 14px; border-radius: 999px;
-    }
-    .badge::before {
-      content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 50% { opacity: .35; } }
     .hello { margin: 28px 0 4px; color: var(--muted); font-size: 18px; }
     h1 {
       margin: 0;
@@ -97,14 +127,16 @@
       transition: transform .2s, background .2s, border-color .2s, color .2s;
     }
     .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .btn.icone { padding: 0; width: 46px; height: 46px; justify-content: center; color: var(--ink); }
+    .btn.icone svg { width: 20px; height: 20px; fill: currentColor; display: block; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.primary:hover { background: #17724a; color: #fff; }
 
     /* Intro : éléments qui apparaissent après l'écriture du nom */
     .js .after-type { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
     .js .intro-done .after-type { opacity: 1; transform: none; }
-    .js .intro-done .after-type:nth-child(4) { transition-delay: .12s; }
-    .js .intro-done .after-type:nth-child(5) { transition-delay: .24s; }
+    .js .intro-done .after-type:nth-child(3) { transition-delay: .12s; }
+    .js .intro-done .after-type:nth-child(4) { transition-delay: .24s; }
     .js header { opacity: 0; transition: opacity .8s ease; }
     .js body.ready header { opacity: 1; }
 
@@ -132,6 +164,11 @@
       font-size: 14px; padding: 6px 14px;
       border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
     }
+    .chips li:has(.logo-tech) { display: inline-flex; align-items: center; gap: 7px; padding-left: 10px; }
+    .logo-tech { width: 18px; height: 18px; object-fit: contain; flex: none; }
+    /* Icônes dessinées des atouts : pas de logo de marque possible, on suit la couleur de la puce */
+    svg.logo-tech { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .chips:not(.green) svg.logo-tech { color: var(--muted); }
     .chips.green li { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
 
     /* Projets */
@@ -259,7 +296,8 @@
     .timeline ul li::before { display: none; }
 
     /* Compétences */
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .skills { columns: 3; column-gap: 20px; }
+    .skill-box { break-inside: avoid; margin-bottom: 20px; }
     .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
     .skill-box h3 { font-size: 16px; margin-bottom: 14px; }
     .lang { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
@@ -279,11 +317,19 @@
     @media (max-width: 860px) {
       .about, .timeline-grid { grid-template-columns: 1fr; gap: 40px; }
       .projects { grid-template-columns: repeat(2, 1fr); }
-      .skills { grid-template-columns: 1fr 1fr; }
+      .skills { columns: 2; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 16px; }
-      nav ul { display: none; }
+      .burger { display: block; }
+      nav ul { position: absolute; top: 60px; left: 16px; right: 16px; display: none; flex-direction: column;
+        align-items: stretch; gap: 2px; padding: 6px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .45); }
+      nav ul.ouvert { display: flex; }
+      nav ul a { display: block; padding: 12px 14px; border-radius: 10px; font-size: 16px; }
+      nav ul a:hover { background: var(--bg); }
+      nav ul a.nav-cta { margin-top: 4px; text-align: center; }
+      .haut { right: 14px; bottom: 14px; width: 42px; height: 42px; }
       section { padding: 64px 0; }
       .projects {
         display: flex; gap: 14px; overflow-x: auto; align-items: flex-start;
@@ -292,7 +338,7 @@
       }
       .projects::-webkit-scrollbar { display: none; }
       .projects .card { flex: 0 0 84%; scroll-snap-align: start; }
-      .skills { grid-template-columns: 1fr; }
+      .skills { columns: 1; }
       .tagline { font-size: 18px; }
     }
 
@@ -311,12 +357,16 @@
   <header id="top">
     <nav class="wrap">
       <a href="#accueil" class="logo" aria-label="Raphaël Bierlaire, retour en haut"><svg aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#1e8a57"/><path d="M7.5 22 A9.5 9.5 0 1 1 24.5 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 18 L22 11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="18" r="2.4" fill="#fff"/></svg></a>
-      <ul>
+      <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="menu">
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta-item"><a href="competences.html" class="nav-cta">Compétences BTS</a></li>
       </ul>
     </nav>
   </header>
@@ -325,13 +375,11 @@
     <!-- Accueil -->
     <section class="hero" id="accueil">
       <div class="wrap" id="intro">
-        <span class="badge after-type">Disponible pour un stage · Indre-et-Loire (37)</span>
         <p class="hello after-type">Bonjour, je suis</p>
         <h1><span class="name" id="name">Raphaël Bierlaire</span></h1>
-        <p class="tagline after-type">Étudiant en <strong>BTS SIO, option SLAM</strong>. Je m'intéresse surtout à la <strong>data</strong> et aux <strong>systèmes embarqués</strong>, avec une passion pour la télémétrie en sport automobile.</p>
+        <p class="tagline after-type">Étudiant en <strong>BTS SIO, option SLAM</strong>. Je m'oriente vers le <strong>développement</strong>, avec une préférence pour les <strong>systèmes embarqués</strong> et une passion pour la télémétrie en sport automobile.</p>
         <div class="actions after-type">
           <a href="#projets" class="btn primary">Voir mes projets</a>
-          <a href="https://www.linkedin.com/in/rapha%C3%ABl-bierlaire-264b15406/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -345,33 +393,35 @@
           <div class="reveal">
             <p class="lead">Je ne suis pas arrivé en BTS SIO avec un plan tout tracé. C'est là que j'ai compris que ma passion pouvait devenir mon métier.</p>
             <p>Après un bac général mention Bien, j'ai pris une année de césure comme créateur de contenu. J'y ai appris à m'organiser, à communiquer et à mener des projets jusqu'au bout.</p>
-            <p>Je suis ensuite entré en BTS SIO sans savoir exactement ce que je voulais en faire. Passionné de sport automobile, j'ai commencé à coder mes propres outils de télémétrie pour le plaisir, d'abord sur des données réelles de F1, puis sur mes propres tours en simulation. Plus j'avançais, plus c'était clair : c'est dans la data et les systèmes embarqués que je veux travailler.</p>
-            <p>Aujourd'hui, je sais où je vais et je m'en donne les moyens, projet après projet.</p>
+            <p>Je suis ensuite entré en BTS SIO sans savoir exactement ce que je voulais en faire. Ce sont les compétences acquises en cours qui m'ont montré ce dont j'étais capable : programmer, concevoir une base de données, mettre un service en ligne. Une fois ces outils en main, j'ai pu m'attaquer à ce qui me passionnait déjà.</p>
+            <p>Passionné de sport automobile, j'ai commencé à coder mes propres outils de télémétrie, d'abord sur des données réelles de F1, puis sur mes tours en simulation.</p>
+            <p>À force d'analyser des données produites par d'autres, j'ai eu envie de produire les miennes. J'ai monté un boîtier à base d'ESP32 qui lit le bus CAN de ma voiture par la prise OBD-II. Pour la première fois, je ne lisais plus seulement les données : j'avais écrit le programme et assemblé la machine qui les produit.</p>
+            <p>Aujourd'hui je sais où je vais : le développement, et en priorité sur systèmes embarqués. Je m'en donne les moyens, projet après projet.</p>
           </div>
           <div class="about-side reveal">
             <div>
               <p class="side-title">Mes atouts</p>
               <ul class="chips green">
-                <li>Aisance relationnelle</li>
-                <li>Esprit d'initiative</li>
-                <li>Tenace</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/><path d="M11 9h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-3.5-3H11a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/></svg>Aisance relationnelle</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.8h6v-.8c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/><path d="M9.5 21h5"/></svg>Esprit d'initiative</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 19.5h21"/><path d="M4.5 19.5L10 7.5l3.2 6 2.2-3.4 4.1 9.4"/></svg>Tenace</li>
               </ul>
             </div>
             <div>
               <p class="side-title">En dehors de l'écran</p>
               <ul class="chips">
-                <li>Sport automobile</li>
-                <li>Échecs</li>
-                <li>Randonnée</li>
-                <li>Force athéltique</li>
-                <li>Cuisine</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.1 12h6.4M14.5 12h6.4M12 14.5V21"/></svg>Sport automobile</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="2.9"/><path d="M9.8 9.6c.5 3-1.6 4.3-2.3 6.3h9c-.7-2-2.8-3.3-2.3-6.3"/><path d="M6.6 15.9h10.8l1.1 4.6H5.5z"/></svg>Échecs</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11a6.5 6.5 0 0 1 13 0v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 9.5V6.8a3 3 0 0 1 6 0v2.7"/><path d="M8.5 15.5h7"/></svg>Randonnée</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h19"/><path d="M6.5 7.5v9M17.5 7.5v9"/><path d="M3.2 9.8v4.4M20.8 9.8v4.4"/></svg>Force athlétique</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v6a2.3 2.3 0 0 0 4.6 0v-6"/><path d="M7.3 2.5v6"/><path d="M7.3 10.8v10.7"/><path d="M17.8 2.5v19"/><path d="M17.8 2.5c-2.3 1.5-3.4 3.5-3.4 5.8 0 1.8 1.1 2.9 3.4 3.3"/></svg>Cuisine</li>
               </ul>
             </div>
             <div>
               <p class="side-title">Pratique</p>
               <ul class="chips">
-                <li>Permis B</li>
-                <li>Véhiculé</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><circle cx="8.2" cy="10.5" r="2.1"/><path d="M4.9 16.2c.7-1.6 1.9-2.4 3.3-2.4s2.6.8 3.3 2.4"/><path d="M14.5 9.5h4.5M14.5 13h3.5"/></svg>Permis B</li>
+                <li><svg class="logo-tech" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 15.3v-2.6c0-.8.5-1.4 1.2-1.6l2.5-.7 2.4-2.7c.4-.4 1-.7 1.6-.7h4c.6 0 1.1.2 1.5.6l2.8 2.8 2.2.7c.7.2 1.2.9 1.2 1.6v2.6"/><path d="M2.8 15.3h2.4M14.2 15.3H9.8M18.8 15.3h2.4"/><path d="M6.5 10.4h11"/><circle cx="7.5" cy="15.6" r="2.3"/><circle cx="16.5" cy="15.6" r="2.3"/></svg>Véhiculé</li>
               </ul>
             </div>
           </div>
@@ -421,7 +471,7 @@
               <div class="card-head">
                 <h3>Comparateur de télémétrie F1</h3>
               </div>
-              <p class="desc">Application web pour comparer la télémétrie de deux pilotes de F1 sur n'importe quel Grand Prix, à partir de données réelles : vitesse, accélérateur, frein, régime, rapports, carte du circuit colorée selon la vitesse.</p>
+              <p class="desc">Application web pour comparer la télémétrie de deux pilotes de F1 sur n'importe quel Grand Prix, à partir de données réelles : vitesse, accélérateur, frein, régime, rapports, carte du circuit colorée selon la vitesse. Depuis le 15 octobre 2026, l'accès aux vraies données de la F1 est devenu payant : l'application tourne toujours, sur les sessions déjà enregistrées en local.</p>
               <button type="button" class="more" aria-expanded="false" hidden>Lire la suite</button>
               <ul class="tags"><li>Python</li><li>Streamlit</li><li>FastF1</li><li>Matplotlib</li></ul>
               <a class="card-link" href="https://github.com/Waaallyy/mini_telemetrieF1" target="_blank" rel="noopener">Voir sur GitHub →</a>
@@ -467,9 +517,9 @@
           </div>
           <div class="projects">
           <article class="card reveal">
-            <button type="button" class="thumb zoom" data-gallery="[{&quot;src&quot;: &quot;images/cyber4all-lecon.webp&quot;, &quot;cap&quot;: &quot;Page leçon (ma partie) : contenu mis en forme, fil d&#x27;Ariane, sommaire du thème et menu des thèmes&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-questions.webp&quot;, &quot;cap&quot;: &quot;Espace Traçabilité, réalisé par mon binôme : liste des questions et de leurs quiz&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-form.webp&quot;, &quot;cap&quot;: &quot;Espace Traçabilité, réalisé par mon binôme : formulaire de modification d&#x27;une question&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-quiz.webp&quot;, &quot;cap&quot;: &quot;Espace Traçabilité, réalisé par mon binôme : gestion des quiz par thème&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-lecons.webp&quot;, &quot;cap&quot;: &quot;Espace Traçabilité, réalisé par mon binôme : gestion des leçons&quot;}]" aria-label="Voir les 5 captures du projet Cyber4All">
+            <button type="button" class="thumb zoom" data-gallery="[{&quot;src&quot;: &quot;images/cyber4all-lecon.webp&quot;, &quot;cap&quot;: &quot;Page leçon (ma partie) : contenu rédigé en Markdown, fil d&#x27;Ariane, sommaire du thème et menu des thèmes&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-lecons.webp&quot;, &quot;cap&quot;: &quot;Gestion des leçons (ma partie) : liste triable, auteur, dates et actions&quot;}, {&quot;src&quot;: &quot;images/cyber4all-form-lecon.webp&quot;, &quot;cap&quot;: &quot;Formulaire de leçon (ma partie) : saisie en Markdown avec aide-mémoire et activation&quot;}, {&quot;src&quot;: &quot;images/cyber4all-admin-questions.webp&quot;, &quot;cap&quot;: &quot;Gestion des questions (ma partie) : filtre par thème, quiz rattachés et bonne réponse&quot;}, {&quot;src&quot;: &quot;images/cyber4all-quiz-jeu.webp&quot;, &quot;cap&quot;: &quot;Quiz Vrai / Faux, réalisé par mon binôme : questions appuyées sur un extrait de code&quot;}, {&quot;src&quot;: &quot;images/cyber4all-quiz-corrige.webp&quot;, &quot;cap&quot;: &quot;Quiz corrigé, réalisé par mon binôme : score et explication question par question&quot;}]" aria-label="Voir les 6 captures du projet Cyber4All">
               <img src="images/cyber4all-lecon-vignette.webp" alt="Page leçon de Cyber4All avec le menu des thèmes ouvert" loading="lazy">
-              <span class="zoom-hint" aria-hidden="true">5 captures</span>
+              <span class="zoom-hint" aria-hidden="true">6 captures</span>
             </button>
             <div class="card-body">
               <div class="card-head">
@@ -542,7 +592,7 @@
               <li>
                 <span class="date">Mai – Juin 2026</span>
                 <h3>Stage de première année de BTS</h3>
-                <p class="place">ESN, Groupe OPEN</p>
+                <p class="place">Groupe OPEN</p>
                 <ul>
                   <li>Scripts Python qui automatisent la génération de configurations de pare-feu</li>
                   <li>Interventions en datacenter : installation et câblage de serveurs, switches et pare-feux, brassage réseau</li>
@@ -584,26 +634,28 @@
       <div class="wrap">
         <p class="label reveal">Compétences</p>
         <h2 class="reveal">Ce que je sais faire.</h2>
+        <!-- Logos des technologies : fichiers SVG dans images/logos/ (nom du fichier = nom dans le src).
+             Sources : Devicon (MIT), Simple Icons (CC0) pour VMware et FortiGate.
+             sql.svg et wamp.svg sont des icônes génériques dessinées pour le site : SQL est un langage
+             normalisé sans logo, et WAMP n'existe dans aucun jeu d'icônes libre.
+             Pour en ajouter un : déposer images/logos/<nom>.svg et reprendre la même balise <img class="logo-tech">.
+             Si un fichier manque, onerror retire l'image et la pastille s'affiche en texte seul. -->
         <div class="skills">
           <div class="skill-box reveal">
             <h3>Langages</h3>
-            <ul class="chips"><li>Python</li><li>PHP</li><li>C#</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+            <ul class="chips"><li><img class="logo-tech" src="images/logos/python.svg" alt="" width="18" height="18" onerror="this.remove()">Python</li><li><img class="logo-tech" src="images/logos/php.svg" alt="" width="18" height="18" onerror="this.remove()">PHP</li><li><img class="logo-tech" src="images/logos/csharp.svg" alt="" width="18" height="18" onerror="this.remove()">C#</li><li><img class="logo-tech" src="images/logos/sql.svg" alt="" width="18" height="18" onerror="this.remove()">SQL</li><li><img class="logo-tech" src="images/logos/html.svg" alt="" width="18" height="18" onerror="this.remove()">HTML</li><li><img class="logo-tech" src="images/logos/css.svg" alt="" width="18" height="18" onerror="this.remove()">CSS</li></ul>
           </div>
           <div class="skill-box reveal">
             <h3>Bases de données</h3>
-            <ul class="chips"><li>MySQL</li><li>MariaDB</li></ul>
+            <ul class="chips"><li><img class="logo-tech" src="images/logos/mysql.svg" alt="" width="18" height="18" onerror="this.remove()">MySQL</li><li><img class="logo-tech" src="images/logos/mariadb.svg" alt="" width="18" height="18" onerror="this.remove()">MariaDB</li></ul>
           </div>
           <div class="skill-box reveal">
             <h3>Environnements</h3>
-            <ul class="chips"><li>VS Code</li><li>Visual Studio Community</li><li>PhpStorm</li><li>Git</li><li>Arduino IDE</li><li>DataGrip</li><li>WAMP</li></ul>
+            <ul class="chips"><li><img class="logo-tech" src="images/logos/vscode.svg" alt="" width="18" height="18" onerror="this.remove()">VS Code</li><li><img class="logo-tech" src="images/logos/visual-studio.svg" alt="" width="18" height="18" onerror="this.remove()">Visual Studio Community</li><li><img class="logo-tech" src="images/logos/phpstorm.svg" alt="" width="18" height="18" onerror="this.remove()">PhpStorm</li><li><img class="logo-tech" src="images/logos/git.svg" alt="" width="18" height="18" onerror="this.remove()">Git</li><li><img class="logo-tech" src="images/logos/github.svg" alt="" width="18" height="18" onerror="this.remove()">GitHub</li><li><img class="logo-tech" src="images/logos/arduino.svg" alt="" width="18" height="18" onerror="this.remove()">Arduino IDE</li><li><img class="logo-tech" src="images/logos/datagrip.svg" alt="" width="18" height="18" onerror="this.remove()">DataGrip</li><li><img class="logo-tech" src="images/logos/wamp.svg" alt="" width="18" height="18" onerror="this.remove()">WAMP</li></ul>
           </div>
           <div class="skill-box reveal">
             <h3>Systèmes et réseau</h3>
-            <ul class="chips"><li>Linux</li><li>VMware</li><li>FortiGate</li></ul>
-          </div>
-          <div class="skill-box reveal">
-            <h3>Data et IA</h3>
-            <ul class="chips"><li>Analyse de données</li><li>Pandas</li><li>Matplotlib</li><li>Streamlit</li><li>IA</li></ul>
+            <ul class="chips"><li><img class="logo-tech" src="images/logos/linux.svg" alt="" width="18" height="18" onerror="this.remove()">Linux</li><li><img class="logo-tech" src="images/logos/docker.svg" alt="" width="18" height="18" onerror="this.remove()">Docker</li><li><img class="logo-tech" src="images/logos/vmware.svg" alt="" width="18" height="18" onerror="this.remove()">VMware</li><li><img class="logo-tech" src="images/logos/fortigate.svg" alt="" width="18" height="18" onerror="this.remove()">FortiGate</li></ul>
           </div>
           <div class="skill-box reveal">
             <h3>Langues</h3>
@@ -622,20 +674,23 @@
       <div class="wrap">
         <p class="label reveal">Contact</p>
         <h2 class="reveal">Travaillons ensemble.</h2>
-        <p class="reveal">Je suis ouvert aux stages et à l'alternance, idéalement autour de la data ou des systèmes embarqués. N'hésitez pas à me contacter.</p>
+        <p class="reveal">Je suis ouvert aux stages et à l'alternance en développement, avec une préférence pour l'embarqué. N'hésitez pas à me contacter.</p>
         <div class="actions reveal">
           <a href="mailto:bierlaire.raphael.pro@gmail.com" class="btn primary">bierlaire.raphael.pro@gmail.com</a>
-          <a href="https://www.linkedin.com/in/rapha%C3%ABl-bierlaire-264b15406/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Waaallyy" class="btn" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/rapha%C3%ABl-bierlaire-264b15406/" class="btn icone" target="_blank" rel="noopener" aria-label="Mon profil LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://github.com/Waaallyy" class="btn icone" target="_blank" rel="noopener" aria-label="Mon compte GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
         </div>
       </div>
     </section>
   </main>
 
+  <button type="button" class="haut" id="haut" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <footer>
     <div class="wrap">
       <span>© 2026 Raphaël Bierlaire</span>
-      <a href="#accueil">Retour en haut ↑</a>
     </div>
   </footer>
 
@@ -769,6 +824,25 @@
       lb.querySelector('.lightbox-close').addEventListener('click', function () { lb.close(); });
       lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
       lb.addEventListener('close', function () { lbImg.src = ''; });
+      // 6. Menu hamburger (téléphone) et flèche de retour en haut
+      var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+      function fermerMenu() { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('ouvert'); }
+      burger.addEventListener('click', function () {
+        var ouvert = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!ouvert));
+        menu.classList.toggle('ouvert', !ouvert);
+      });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) fermerMenu(); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('nav')) fermerMenu(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
+
+      var haut = document.getElementById('haut');
+      function majHaut() { haut.classList.toggle('visible', window.scrollY > 500); }
+      window.addEventListener('scroll', majHaut, { passive: true });
+      majHaut();
+      haut.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
     })();
   </script>
 </body>

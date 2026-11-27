@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compétences BTS SIO · Raphaël Bierlaire</title>
+  <meta name="description" content="Compétences du BTS SIO (option SLAM) de Raphaël Bierlaire : réalisations professionnelles et tableau de synthèse de l'épreuve E5.">
+  <link rel="canonical" href="https://bierlaireraphael.fr/competences.html">
+
+  <!-- Aperçu affiché quand le lien est partagé (LinkedIn, Discord, WhatsApp, Slack…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raphaël Bierlaire">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://bierlaireraphael.fr/competences.html">
+  <meta property="og:title" content="Compétences BTS SIO · Raphaël Bierlaire">
+  <meta property="og:description" content="Les réalisations professionnelles qui justifient chaque sous-compétence du référentiel, et le tableau de synthèse de l'épreuve E5.">
+  <meta property="og:image" content="https://bierlaireraphael.fr/images/apercu.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raphaël Bierlaire, étudiant en BTS SIO option SLAM">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%231e8a57%22/%3E%3Cpath%20d%3D%22M7.5%2022%20A9.5%209.5%200%201%201%2024.5%2022%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2018%20L22%2011%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%222.4%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --text: #171a17;
+      --muted: #5d655f;
+      --line: #e4e7e2;
+      --accent: #1e8a57;
+      --accent-soft: #e6f3ec;
+      --radius: 14px;
+      --max: 1040px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      /* Une couleur par compétence (trait / fond clair) */
+      --c1: #b26a12; --t1: #fbf1e3;
+      --c2: #b8456a; --t2: #fbeaf0;
+      --c3: #2c78a0; --t3: #e6f2f8;
+      --c4: #1e8a57; --t4: #e6f3ec;
+      --c5: #6f55b8; --t5: #efebf9;
+      --c6: #0f7f80; --t6: #e2f3f3;
+      --todo: #b26a12; --todo-bg: #fff8ec;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation (identique à l'accueil) */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(250, 250, 247, .85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    header.scrolled { border-bottom-color: var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; text-decoration: none; }
+    .logo svg { width: 32px; height: 32px; transition: transform .3s ease; }
+    .logo:hover svg { transform: rotate(-8deg) scale(1.06); }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s, background .2s; }
+    nav ul a:hover { color: var(--accent); }
+    nav ul a.nav-cta { color: var(--accent); background: var(--accent-soft); padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+    nav ul a.nav-cta:hover { background: #d5ecdf; }
+
+    /* Bouton hamburger (téléphone) */
+    .burger { display: none; position: relative; width: 42px; height: 42px; padding: 0; flex: none;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+    .burger span { position: absolute; left: 11px; width: 18px; height: 2px; border-radius: 2px; background: var(--text);
+      transition: transform .25s ease, opacity .2s ease; }
+    .burger span:nth-child(1) { top: 14px; }
+    .burger span:nth-child(2) { top: 20px; }
+    .burger span:nth-child(3) { top: 26px; }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Flèche de retour en haut */
+    .haut { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: var(--text);
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .5);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s, color .2s, border-color .2s; }
+    .haut.visible { opacity: 1; visibility: visible; transform: none; }
+    .haut:hover, .haut:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    .haut svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+
+    section { padding: 72px 0; }
+    .label { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 18px; }
+    h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; line-height: 1.15; margin: 0 0 12px; }
+    h3 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
+    .intro { color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+
+    /* En-tête de page */
+    .page-hero { padding: 64px 0 24px; }
+    .page-hero .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+    .page-hero .lead strong { color: var(--text); font-weight: 600; }
+    /* Note de contexte : dit en clair à quoi sert cette page, pour un lecteur hors BTS */
+    .page-hero .note {
+      font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 680px;
+      margin: -14px 0 28px; padding: 12px 0 12px 16px; border-left: 3px solid var(--accent-soft);
+    }
+    .page-hero .note a { color: var(--accent); font-weight: 600; }
+    .fiche { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 30px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 15px; }
+    .fiche div { display: flex; flex-direction: column; }
+    .fiche dt { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .fiche dd { margin: 0; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--surface); transition: transform .2s, background .2s, border-color .2s, color .2s; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #17724a; color: #fff; }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Onglets des 6 compétences */
+    .onglets { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .onglet {
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+      padding: 14px 14px 13px; border-radius: 16px; cursor: pointer; font: inherit; color: var(--text);
+      background: var(--surface); border: 1px solid var(--line); transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .onglet:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); background: var(--t); }
+    .onglet:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+    .onglet[aria-selected="true"] { background: var(--t); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 14px 30px -20px color-mix(in srgb, var(--c) 80%, transparent); }
+    .onglet[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -11px; width: 14px; height: 14px; background: var(--t); border-right: 2px solid var(--c); border-bottom: 2px solid var(--c); transform: translateX(-50%) rotate(45deg); border-radius: 0 0 3px 0; }
+    .onglet-ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--t); color: var(--c); margin-bottom: 6px; transition: background .2s; }
+    .onglet[aria-selected="true"] .onglet-ico, .onglet:hover .onglet-ico { background: var(--surface); }
+    .onglet-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .onglet-num { font-family: var(--mono); font-size: 11.5px; color: var(--c); letter-spacing: .04em; }
+    .onglet-titre { font-size: 14.5px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; flex: 1; }
+    .onglet-compte { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Panneau de la compétence choisie */
+    .panneau { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); padding: 22px 24px 10px; }
+    .panneau-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .panneau-head .num { font-family: var(--mono); font-size: 12.5px; color: var(--c); text-transform: uppercase; letter-spacing: .06em; }
+    .panneau-head h3 { font-size: 22px; letter-spacing: -.02em; width: 100%; }
+    .panneau-aide { margin: 0 0 6px; font-size: 14.5px; color: var(--muted); }
+
+    /* Accordéon des sous-compétences */
+    .accordeon { border-top: 1px solid var(--line); }
+    .accordeon:first-of-type { margin-top: 10px; }
+    .accordeon summary {
+      list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 6px 14px;
+      padding: 15px 4px; font-weight: 600; font-size: 15.5px; line-height: 1.35;
+    }
+    .accordeon summary::-webkit-details-marker { display: none; }
+    .accordeon summary:hover .lib { color: var(--c); }
+    .accordeon summary:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; border-radius: 8px; }
+    .accordeon summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--c); border-bottom: 2px solid var(--c); transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s ease; }
+    .accordeon[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+    .accordeon .nb { font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+    .accordeon .nb.zero { color: #b8456a; }
+    .code { flex: none; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--c); background: var(--t); padding: 2px 7px; border-radius: 6px; }
+    .accordeon-corps { padding: 2px 0 18px 4px; }
+    .accordeon[open] .accordeon-corps { animation: ouvre .25s ease; }
+    @keyframes ouvre { from { opacity: 0; transform: translateY(-4px); } }
+
+    /* Ce que j'ai réalisé pour une sous-compétence */
+    .preuves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+    .preuve { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+    .preuve-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .preuve-head h4 { margin: 0; font-size: 16px; letter-spacing: -.01em; }
+    .preuve .real-texte { font-size: 14.5px; }
+    .preuve .real-liens { margin-top: auto; }
+    .preuve .real-lien { font-size: 14.5px; }
+    /* Une carte ne prend toute la largeur que si elle a assez de captures pour la remplir ;
+       avec une ou deux, elle resterait à moitié vide. */
+    .preuve.avec-captures { grid-column: 1 / -1; }
+    .preuve-captures { list-style: none; margin: 2px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .preuve.peu-captures .preuve-captures { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .preuve-captures li { display: flex; flex-direction: column; gap: 6px; }
+    .capture { display: block; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); cursor: zoom-in; aspect-ratio: 16 / 10; transition: border-color .2s, box-shadow .2s; }
+    .capture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
+    .capture:hover, .capture:focus-visible { border-color: var(--c); box-shadow: 0 8px 20px -14px rgba(0,0,0,.5); outline: none; }
+    .capture:hover img { transform: scale(1.04); }
+    .capture-legende { font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(14, 22, 17, .82); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; animation: ouvre .2s ease; }
+    .zoom[hidden] { display: none; }
+    .zoom figure { margin: 0; max-width: min(1200px, 100%); display: flex; flex-direction: column; gap: 10px; }
+    .zoom img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 10px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); background: #fff; }
+    .zoom figcaption { color: #e9eee9; font-size: 14.5px; text-align: center; }
+    .zoom-fermer { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-size: 22px; line-height: 1; cursor: pointer; color: #171a17; }
+    .real-captures { display: none; }
+    .preuves .vide { grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); font-style: italic; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 12px; }
+
+    /* Réalisations */
+    .groupe + .groupe { margin-top: 48px; }
+    .groupe-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .groupe-head h3 { font-size: 20px; }
+    .groupe-head p { margin: 0; color: var(--muted); font-size: 15px; }
+    .reals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .real { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .js .real.reveal { transition: opacity .7s ease, transform .7s ease, box-shadow .4s ease, border-color .4s ease; }
+    .real.surligne { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .real-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .real-periode { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .tags li { font-family: var(--mono); font-size: 12px; color: var(--muted); background: #f2f4f1; padding: 3px 9px; border-radius: 6px; }
+    .real-texte { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .real-texte p { margin: 0 0 8px; }
+    .real-texte p:last-child { margin-bottom: 0; }
+    .real-comp { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .real-comp button { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 3px 8px; border: 0; border-radius: 6px; color: var(--c); background: var(--t); cursor: pointer; transition: box-shadow .2s; }
+    .real-comp button:hover, .real-comp button:focus-visible { box-shadow: inset 0 0 0 1px var(--c); outline: none; }
+    .real-liens { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: auto; }
+    .real-lien { font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+    a.real-lien:hover { text-decoration: underline; }
+    .real.vide { border-style: dashed; background: transparent; color: var(--muted); align-items: flex-start; justify-content: center; min-height: 120px; }
+
+    /* Zones à compléter (bien visibles tant qu'elles ne sont pas remplies) */
+    .a-completer { color: var(--todo); background: var(--todo-bg); border: 1px dashed color-mix(in srgb, var(--todo) 55%, transparent); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-style: italic; }
+    span.a-completer { display: inline-block; padding: 4px 10px; font-size: 13.5px; }
+    .real-periode.a-completer { font-family: var(--font); font-size: 12.5px; padding: 2px 8px; }
+
+    /* Tableau de synthèse */
+    .table-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+    .table-head .intro { margin: 0; }
+    .synthese-wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .synthese-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .synthese { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1150px; font-size: 14px; }
+    .synthese th, .synthese td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .synthese th:last-child, .synthese td:last-child { border-right: 0; }
+    .synthese .g { font-size: 12px; font-weight: 700; line-height: 1.25; padding: 10px 6px; text-align: center; color: var(--c); background: var(--t); }
+    .synthese th.s { cursor: pointer; }
+    .synthese th.s:hover span, .synthese th.s:focus-visible span { color: var(--accent); }
+    .synthese th.s:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .synthese .s { height: 178px; padding: 10px 0; vertical-align: bottom; background: var(--surface); }
+    .synthese .s span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--text); max-height: 160px; }
+    .synthese .s small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--c); margin-top: 6px; writing-mode: horizontal-tb; transform: none; }
+    .synthese .col-real { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; min-width: 250px; max-width: 290px; padding: 10px 14px; }
+    .synthese thead .col-real { font-size: 12px; font-weight: 600; color: var(--muted); vertical-align: bottom; }
+    .synthese .col-per { width: 74px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; padding: 0 6px; }
+    .synthese td.col-real span { font-weight: 600; }
+    .synthese td.coche { width: 42px; text-align: center; padding: 0; }
+    .synthese td.coche span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--t); color: var(--c); font-size: 13px; font-weight: 700; }
+    .synthese tr.sep td { background: #f6f7f4; font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 9px 14px; }
+    .synthese tr.sep td.col-real { background: #f6f7f4; }
+    .synthese tbody tr:not(.sep):hover td { background: #fbfcfa; }
+    .synthese tbody tr:not(.sep):hover td.col-real { background: #fbfcfa; }
+    .synthese tfoot td { font-family: var(--mono); font-size: 12.5px; text-align: center; padding: 10px 0; background: #f6f7f4; border-bottom: 0; font-weight: 600; }
+    .synthese tfoot td.col-real { font-family: var(--font); text-align: left; padding: 10px 14px; color: var(--muted); }
+    .synthese tfoot td.zero { color: #b8456a; background: #fbeaf0; }
+    .legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+    .legende b { color: #b8456a; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; margin-top: 40px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    /* La flèche « revenir en haut » est fixée en bas à droite : sous 1140px elle recouvrirait
+       le lien de retour, aligné à droite. On dégage la ligne en descendant le bas du footer. */
+    @media (max-width: 1140px) { footer { padding-bottom: 88px; } }
+
+    @media (max-width: 960px) {
+      .onglets { grid-template-columns: repeat(3, 1fr); }
+      .onglet[aria-selected="true"]::after { display: none; }
+    }
+    @media (max-width: 860px) {
+      .reals, .preuves { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap, .synthese-wrap { padding: 0 16px; }
+      .burger { display: block; }
+      nav ul { position: absolute; top: 60px; left: 16px; right: 16px; display: none; flex-direction: column;
+        align-items: stretch; gap: 2px; padding: 6px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .45); }
+      nav ul.ouvert { display: flex; }
+      nav ul a { display: block; padding: 12px 14px; border-radius: 10px; font-size: 16px; }
+      nav ul a:hover { background: var(--bg); }
+      nav ul a.nav-cta { margin-top: 4px; text-align: center; }
+      .haut { right: 14px; bottom: 14px; width: 42px; height: 42px; }
+      section { padding: 56px 0; }
+      .page-hero { padding: 40px 0 8px; }
+      .onglets { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .onglet { padding: 12px; }
+      .onglet-ico { width: 32px; height: 32px; margin-bottom: 2px; }
+      .onglet-ico svg { width: 18px; height: 18px; }
+      .onglet-titre { font-size: 13.5px; }
+      .panneau { padding: 18px 16px 6px; margin-top: 14px; }
+      .panneau-head h3 { font-size: 19px; }
+      .accordeon summary { grid-template-columns: auto 1fr auto; font-size: 15px; }
+      .accordeon .nb { grid-column: 2; grid-row: 2; }
+      .accordeon summary::after { grid-column: 3; grid-row: 1 / span 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header id="top">
+    <nav class="wrap">
+      <a href="index.html" class="logo" aria-label="Raphaël Bierlaire, retour à l'accueil"><svg aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#1e8a57"/><path d="M7.5 22 A9.5 9.5 0 1 1 24.5 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 18 L22 11" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="18" r="2.4" fill="#fff"/></svg></a>
+      <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="menu">
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li class="nav-cta-item"><a href="competences.html" class="nav-cta" aria-current="page">Compétences BTS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="label reveal">BTS SIO · Option SLAM · Session 2027</p>
+        <h1 class="reveal">Mes compétences</h1>
+        <p class="lead reveal">Les réalisations qui justifient les compétences du <strong>bloc 1 « Support et mise à disposition de services informatiques »</strong> (épreuve E5), en formation comme en entreprise.</p>
+        <p class="note reveal">Cette page est le support de mon épreuve E5 de BTS SIO : chaque réalisation y est reliée aux compétences du référentiel qu'elle met en œuvre. Si vous la consultez dans le cadre d'un recrutement, les projets eux-mêmes sont présentés sur <a href="index.html#projets">la page d'accueil</a>.</p>
+        <dl class="fiche reveal">
+          <div><dt>Candidat</dt><dd>Raphaël Bierlaire</dd></div>
+          <div><dt>Centre de formation</dt><dd>Campus Sainte Marguerite</dd></div>
+          <div><dt>Option</dt><dd>SLAM</dd></div>
+          <div><dt>Session</dt><dd>2027</dd></div>
+        </dl>
+        <div class="actions reveal">
+          <a class="btn primary" href="documents/tableau-synthese-bierlaire.xlsx" download="Tableau_synthese_BIERLAIRE_Raphael.xlsx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Tableau de synthèse (.xlsx)
+          </a>
+          <a class="btn" href="#synthese">Voir le tableau</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Les 6 compétences en onglets ; la compétence choisie affiche ses sous-compétences en accordéon, dans la page -->
+    <section id="bulles">
+      <div class="wrap">
+        <p class="label reveal">Compétences</p>
+        <h2 class="reveal">Six compétences, des preuves concrètes.</h2>
+        <p class="intro reveal">Choisissez une compétence, puis ouvrez une ligne pour voir ce que j'ai réalisé.</p>
+        <div class="onglets reveal" role="tablist" aria-label="Compétences du bloc 1">
+          <button type="button" class="onglet" role="tab" id="onglet-1" aria-controls="panneau" aria-selected="false" data-groupe="1" title="Gérer le patrimoine informatique" style="--c:var(--c1);--t:var(--t1)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5M9.5 14v4"/><rect x="18" y="4" width="4" height="15" rx="1"/><path d="M19.5 7h1"/></svg></span>
+            <span class="onglet-num">Compétence 1</span>
+            <span class="onglet-titre">Patrimoine informatique</span>
+            <span class="onglet-compte"></span>
+          </button>
+          <button type="button" class="onglet" role="tab" id="onglet-2" aria-controls="panneau" aria-selected="false" data-groupe="2" title="Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution" style="--c:var(--c2);--t:var(--t2)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg></span>
+            <span class="onglet-num">Compétence 2</span>
+            <span class="onglet-titre">Incidents et demandes</span>
+            <span class="onglet-compte"></span>
+          </button>
+          <button type="button" class="onglet" role="tab" id="onglet-3" aria-controls="panneau" aria-selected="false" data-groupe="3" title="Développer la présence en ligne de l&#x27;organisation" style="--c:var(--c3);--t:var(--t3)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span>
+            <span class="onglet-num">Compétence 3</span>
+            <span class="onglet-titre">Présence en ligne</span>
+            <span class="onglet-compte"></span>
+          </button>
+          <button type="button" class="onglet" role="tab" id="onglet-4" aria-controls="panneau" aria-selected="false" data-groupe="4" title="Travailler en mode projet" style="--c:var(--c4);--t:var(--t4)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h7"/></svg></span>
+            <span class="onglet-num">Compétence 4</span>
+            <span class="onglet-titre">Mode projet</span>
+            <span class="onglet-compte"></span>
+          </button>
+          <button type="button" class="onglet" role="tab" id="onglet-5" aria-controls="panneau" aria-selected="false" data-groupe="5" title="Mettre à disposition des utilisateurs un service informatique" style="--c:var(--c5);--t:var(--t5)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg></span>
+            <span class="onglet-num">Compétence 5</span>
+            <span class="onglet-titre">Mise à disposition de services</span>
+            <span class="onglet-compte"></span>
+          </button>
+          <button type="button" class="onglet" role="tab" id="onglet-6" aria-controls="panneau" aria-selected="false" data-groupe="6" title="Organiser son développement professionnel" style="--c:var(--c6);--t:var(--t6)">
+            <span class="onglet-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span>
+            <span class="onglet-num">Compétence 6</span>
+            <span class="onglet-titre">Développement professionnel</span>
+            <span class="onglet-compte"></span>
+          </button>
+        </div>
+        <div class="panneau reveal" id="panneau" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- Réalisations : section MASQUÉE à l'affichage (attribut hidden), mais c'est ici que tout se rédige.
+         Chaque carte porte ses compétences dans data-competences (codes du référentiel, ex. 1.1 = Recenser les ressources).
+         Les onglets, l'accordéon et le tableau de synthèse reprennent automatiquement le contenu de ces cartes.
+         Pour réafficher la section, il suffit de retirer « hidden » ci-dessous. -->
+    <section id="realisations" hidden>
+      <div class="wrap">
+        <p class="label reveal">Réalisations</p>
+        <h2 class="reveal">Ce que j'ai réalisé.</h2>
+        <p class="intro reveal">Chaque réalisation indique la période, les technologies et les compétences mobilisées.</p>
+
+        <div class="groupe" data-groupe="Réalisations en cours de formation">
+          <div class="groupe-head reveal">
+            <h3>En formation</h3>
+            <p>Projets réalisés au Campus Sainte Marguerite.</p>
+          </div>
+          <div class="reals">
+          <article class="real reveal" id="projet-quizzbattle" data-competences="1.1 1.2 1.4 1.5 2.1 2.2 4.1 4.2 6.1 6.4">
+            <div class="real-head">
+              <h3>Projet QuizzBattle</h3>
+              <span class="real-periode">03/26 au 05/26</span>
+            </div>
+            <ul class="tags"><li>C#</li><li>MySQL</li><li>UML</li></ul>
+<div class="real-texte">
+              <p>Application de bureau en C# où deux joueurs s'affrontent sur un quiz, réalisée en binôme. J'ai développé la bibliothèque de classes et l'accès à la base MySQL (requêtes paramétrées), la connexion des joueurs et le déroulement d'une partie.</p>
+            </div>
+
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="https://github.com/SuperrTatane/quizz_battle" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="site-summitexplorers" data-competences="1.1 1.2 1.3 1.4 1.5 2.1 2.2 3.2 3.3 4.1 4.2 6.1 6.4">
+            <div class="real-head">
+              <h3>Site SummitExplorers</h3>
+              <span class="real-periode">03/26 au 05/26</span>
+            </div>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>MySQL</li></ul>
+<div class="real-texte">
+              <p>Site de réservation de voyages en montagne, en PHP et MySQL : comptes clients, réservations, panier et espace administrateur. Sécurité : requêtes préparées, mots de passe hachés, pages admin protégées.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.3"><a href="images/summit-admin.webp"><img src="images/summit-admin-mini.webp" alt="Espace administrateur réservé aux comptes admin : chaque page vérifie la session et le rôle." loading="lazy" width="560" height="350"></a><span>Espace administrateur réservé aux comptes admin : chaque page vérifie la session et le rôle.</span></li>
+              <li data-competence="2.1"><a href="images/summit-reservation.webp"><img src="images/summit-reservation-mini.webp" alt="Le client fait sa demande de réservation : nombre de personnes, places disponibles et total." loading="lazy" width="560" height="350"></a><span>Le client fait sa demande de réservation : nombre de personnes, places disponibles et total.</span></li>
+              <li data-competence="2.1"><a href="images/summit-panier.webp"><img src="images/summit-panier-mini.webp" alt="Suivi des demandes : le client retrouve ses réservations et peut demander un remboursement." loading="lazy" width="560" height="350"></a><span>Suivi des demandes : le client retrouve ses réservations et peut demander un remboursement.</span></li>
+              <li data-competence="3.3"><a href="images/summit-destinations.webp"><img src="images/summit-destinations-mini.webp" alt="Les destinations sont chargées depuis la base MySQL." loading="lazy" width="560" height="350"></a><span>Les destinations sont chargées depuis la base MySQL.</span></li>
+              <li data-competence="3.3"><a href="images/summit-voyage.webp"><img src="images/summit-voyage-mini.webp" alt="La fiche de chaque sommet est générée à partir des données de la base." loading="lazy" width="560" height="350"></a><span>La fiche de chaque sommet est générée à partir des données de la base.</span></li>
+              <li data-competence="3.3"><a href="images/summit-reservation.webp"><img src="images/summit-reservation-mini.webp" alt="Prix et places disponibles lus dans la base au moment de la réservation." loading="lazy" width="560" height="350"></a><span>Prix et places disponibles lus dans la base au moment de la réservation.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="https://github.com/Waaallyy/SummitExplorers" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="ci-cd" data-competences="1.1 1.2 1.4 5.1 5.2 6.1">
+            <div class="real-head">
+              <h3>CI/CD</h3>
+              <span class="real-periode">03/26</span>
+            </div>
+            
+<div class="real-texte">
+              <p>Petit site HTML/CSS servant de bac à sable pour mettre en place une chaîne d'intégration et de déploiement continus. À chaque push et chaque pull request, GitHub Actions valide automatiquement le HTML, puis le site est déployé tout seul sur Vercel. J'ai travaillé par branche avec des pull requests, et j'ai testé la chaîne en introduisant volontairement une erreur HTML pour vérifier qu'elle bloquait bien avant la mise en ligne.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="5.2"><a href="images/cicd-site.webp"><img src="images/cicd-site-mini.webp" alt="Le site de démonstration, redéployé tout seul sur Vercel après chaque modification validée." loading="lazy" width="560" height="350"></a><span>Le site de démonstration, redéployé tout seul sur Vercel après chaque modification validée.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="https://github.com/Waaallyy/site-cicd-demo" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="site-mariophp" data-competences="1.1 1.2 2.3 3.3 5.1 6.1">
+            <div class="real-head">
+              <h3>Site MarioPHP</h3>
+              <span class="real-periode">09/26</span>
+            </div>
+            <ul class="tags"><li>PHP</li><li>HTML</li><li>CSS</li><li>MySQL</li></ul>
+<div class="real-texte">
+              <p>Site de découverte de l'univers Mario, réalisé seul en PHP et MySQL. Les personnages et les objets sont lus en base et affichés dynamiquement, un formulaire de contact enregistre les demandes, et un espace d'administration protégé permet de créer de nouveaux comptes. Requêtes préparées, mots de passe hachés et échappement systématique des données affichées.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.1"><a href="images/mariophp-objets.webp"><img src="images/mariophp-objets-mini.webp" alt="Le catalogue des objets recensés en base : description, année de création, rôle et illustration." loading="lazy" width="560" height="350"></a><span>Le catalogue des objets recensés en base : description, année de création, rôle et illustration.</span></li>
+              <li data-competence="2.3"><a href="images/mariophp-contact.webp"><img src="images/mariophp-contact-mini.webp" alt="Le formulaire de contact, avec contrôle du format et de la longueur des champs avant l&#x27;envoi." loading="lazy" width="560" height="350"></a><span>Le formulaire de contact, avec contrôle du format et de la longueur des champs avant l'envoi.</span></li>
+              <li data-competence="2.3"><a href="images/mariophp-admin.webp"><img src="images/mariophp-admin-mini.webp" alt="L&#x27;espace d&#x27;administration, réservé au compte administrateur, permet de créer de nouveaux comptes." loading="lazy" width="560" height="350"></a><span>L'espace d'administration, réservé au compte administrateur, permet de créer de nouveaux comptes.</span></li>
+              <li data-competence="3.3"><a href="images/mariophp-personnages.webp"><img src="images/mariophp-personnages-mini.webp" alt="Les 29 personnages sont lus dans la base MySQL et affichés dans un tableau généré par PHP." loading="lazy" width="560" height="350"></a><span>Les 29 personnages sont lus dans la base MySQL et affichés dans un tableau généré par PHP.</span></li>
+              <li data-competence="5.1"><a href="images/mariophp-connexion-refus.webp"><img src="images/mariophp-connexion-refus-mini.webp" alt="Test de l&#x27;authentification : avec un mauvais mot de passe l&#x27;accès est refusé. Les mots de passe sont stockés hachés et vérifiés avec password_verify." loading="lazy" width="560" height="350"></a><span>Test de l'authentification : avec un mauvais mot de passe l'accès est refusé. Les mots de passe sont stockés hachés et vérifiés avec password_verify.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="https://github.com/Waaallyy/MarioPHP2" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="installation-procedure-truenas" data-competences="1.1 1.2 1.3 1.4 1.5 2.2 5.2 5.3 6.1">
+            <div class="real-head">
+              <h3>Installation &amp; Procédure TrueNAS</h3>
+              <span class="real-periode">04/26</span>
+            </div>
+            
+<div class="real-texte">
+              <p>TP d'administration système en binôme : installation de TrueNAS SCALE dans une machine virtuelle, création d'un pool ZFS en RAID1 (deux disques en miroir), puis d'un partage SMB avec des comptes et des droits distincts. Nous avons ensuite retiré un disque pour vérifier que le partage restait accessible. Tout est consigné dans une procédure pas à pas, réutilisable pour remonter le NAS.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.2"><a href="images/truenas-procedure.webp"><img src="images/truenas-procedure-mini.webp" alt="La procédure elle-même, rédigée avec les conventions attendues : table des matières, auteurs, versions et dates de modification, pour qu&#x27;un tiers puisse remonter le NAS sans nous." loading="lazy" width="560" height="350"></a><span>La procédure elle-même, rédigée avec les conventions attendues : table des matières, auteurs, versions et dates de modification, pour qu'un tiers puisse remonter le NAS sans nous.</span></li>
+              <li data-competence="1.1"><a href="images/truenas-vm-disques.webp"><img src="images/truenas-vm-disques-mini.webp" alt="Les ressources de la machine virtuelle : 4 Go de mémoire, un disque système de 20 Go et les deux disques de 50 Go réservés au RAID1." loading="lazy" width="560" height="350"></a><span>Les ressources de la machine virtuelle : 4 Go de mémoire, un disque système de 20 Go et les deux disques de 50 Go réservés au RAID1.</span></li>
+              <li data-competence="1.3"><a href="images/truenas-utilisateurs.webp"><img src="images/truenas-utilisateurs-mini.webp" alt="Les deux comptes créés sur le NAS, antoine et raphael, distincts du compte d&#x27;administration." loading="lazy" width="560" height="350"></a><span>Les deux comptes créés sur le NAS, antoine et raphael, distincts du compte d'administration.</span></li>
+              <li data-competence="1.3"><a href="images/truenas-acl-raphael.webp"><img src="images/truenas-acl-raphael-mini.webp" alt="L&#x27;ACL du partage : le compte raphael ne reçoit que le droit de lecture." loading="lazy" width="560" height="350"></a><span>L'ACL du partage : le compte raphael ne reçoit que le droit de lecture.</span></li>
+              <li data-competence="1.3"><a href="images/truenas-acces-refuse.webp"><img src="images/truenas-acces-refuse-mini.webp" alt="Vérification des habilitations : avec le compte en lecture seule, l&#x27;écriture dans le partage est refusée." loading="lazy" width="560" height="350"></a><span>Vérification des habilitations : avec le compte en lecture seule, l'écriture dans le partage est refusée.</span></li>
+              <li data-competence="1.4"><a href="images/truenas-pool-mirror.webp"><img src="images/truenas-pool-mirror-mini.webp" alt="Création du pool ZFS en « mirror » sur les deux disques de 50 Go : chaque donnée est écrite en double." loading="lazy" width="560" height="350"></a><span>Création du pool ZFS en « mirror » sur les deux disques de 50 Go : chaque donnée est écrite en double.</span></li>
+              <li data-competence="1.4"><a href="images/truenas-tolerance-panne.webp"><img src="images/truenas-tolerance-panne-mini.webp" alt="Après retrait volontaire d&#x27;un disque : le pool signale l&#x27;erreur, mais le partage reste disponible." loading="lazy" width="560" height="350"></a><span>Après retrait volontaire d'un disque : le pool signale l'erreur, mais le partage reste disponible.</span></li>
+              <li data-competence="1.5"><a href="images/truenas-pool-raid1.webp"><img src="images/truenas-pool-raid1-mini.webp" alt="Le pool RAID1 en service : 47,97 Gio utilisables, état ZFS et santé des disques au vert." loading="lazy" width="560" height="350"></a><span>Le pool RAID1 en service : 47,97 Gio utilisables, état ZFS et santé des disques au vert.</span></li>
+              <li data-competence="2.2"><a href="images/truenas-console.webp"><img src="images/truenas-console-mini.webp" alt="La console TrueNAS après installation : l&#x27;adresse réseau du serveur et les options de configuration système." loading="lazy" width="560" height="350"></a><span>La console TrueNAS après installation : l'adresse réseau du serveur et les options de configuration système.</span></li>
+              <li data-competence="5.2"><a href="images/truenas-dashboard.webp"><img src="images/truenas-dashboard-mini.webp" alt="Le tableau de bord TrueNAS, une fois le serveur déployé et joignable depuis un navigateur." loading="lazy" width="560" height="350"></a><span>Le tableau de bord TrueNAS, une fois le serveur déployé et joignable depuis un navigateur.</span></li>
+              <li data-competence="5.2"><a href="images/truenas-dataset-smb.webp"><img src="images/truenas-dataset-smb-mini.webp" alt="Le dataset « PARTAGES » créé avec le préréglage SMB, qui met en place le partage Windows." loading="lazy" width="560" height="350"></a><span>Le dataset « PARTAGES » créé avec le préréglage SMB, qui met en place le partage Windows.</span></li>
+              <li data-competence="5.3"><a href="images/truenas-partage-windows.webp"><img src="images/truenas-partage-windows-mini.webp" alt="Côté utilisateur : le partage monté depuis l&#x27;explorateur Windows avec l&#x27;adresse du NAS." loading="lazy" width="560" height="350"></a><span>Côté utilisateur : le partage monté depuis l'explorateur Windows avec l'adresse du NAS.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="documents/procedure-truenas.pdf" target="_blank" rel="noopener">Lire la procédure (PDF) →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="cyber4all" data-competences="1.1 1.2 1.3 2.3 3.3 4.1 4.2 5.1 6.1">
+            <div class="real-head">
+              <h3>Cyber4All</h3>
+              <span class="real-periode">10/26 au 12/26</span>
+            </div>
+            <ul class="tags"><li>CodeIgniter</li><li>Github</li><li>PHP</li><li>HTML</li><li>CSS</li></ul>
+<div class="real-texte">
+              <p>Plateforme de sensibilisation à la cybersécurité en CodeIgniter 4, projet commun à la promo. Sur la branche de mon groupe, j'ai réalisé la page leçon (Markdown converti en HTML et protégé contre les failles XSS) ainsi que la gestion des leçons et des questions dans l'espace d'administration.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.3"><a href="images/cyber4all-admin-lecons.webp"><img src="images/cyber4all-admin-lecons-mini.webp" alt="Espace Traçabilité réservé au rôle administrateur : chaque page vérifie la session et le rôle." loading="lazy" width="560" height="350"></a><span>Espace Traçabilité réservé au rôle administrateur : chaque page vérifie la session et le rôle.</span></li>
+              <li data-competence="2.3"><a href="images/cyber4all-form-lecon.webp"><img src="images/cyber4all-form-lecon-mini.webp" alt="Évolution de l&#x27;application : l&#x27;ajout, la modification et la suppression des leçons, que j&#x27;ai développés." loading="lazy" width="560" height="350"></a><span>Évolution de l'application : l'ajout, la modification et la suppression des leçons, que j'ai développés.</span></li>
+              <li data-competence="3.3"><a href="images/cyber4all-lecon.webp"><img src="images/cyber4all-lecon-mini.webp" alt="Page leçon générée à partir du contenu enregistré en base et mis en forme." loading="lazy" width="560" height="350"></a><span>Page leçon générée à partir du contenu enregistré en base et mis en forme.</span></li>
+              <li data-competence="3.3"><a href="images/cyber4all-quiz-jeu.webp"><img src="images/cyber4all-quiz-jeu-mini.webp" alt="Quiz public alimenté par la base : questions, extraits de code et correction." loading="lazy" width="560" height="350"></a><span>Quiz public alimenté par la base : questions, extraits de code et correction.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                <a class="real-lien" href="https://github.com/arthreto/cyber4All/tree/Groupe-B" target="_blank" rel="noopener">Voir sur GitHub →</a>
+              </div>
+          </article>
+          <article class="real reveal" id="gestion-de-projet" data-competences="4.1 4.2 4.3 6.1">
+            <div class="real-head">
+              <h3>Gestion de Projet</h3>
+              <span class="real-periode">10/26 au 11/26</span>
+            </div>
+            <ul class="tags"><li>GANTT</li><li>PERT</li></ul>
+<div class="real-texte">
+              <p>Étude de cas en équipe de cinq, soutenue à l'oral : équiper de zéro le système d'information d'une PME de huit salariés, en un mois et sous 10 000 €. Le projet est découpé en WBS (15,5 jours-homme), planifié par un réseau PERT qui dégage un chemin critique de 13 jours, puis par un diagramme de Gantt, et chiffré à 9 530 € TTC. Livraison annoncée à J13, soit sept jours de marge sur le délai demandé.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="4.1"><a href="images/gestion-projet-contexte.webp"><img src="images/gestion-projet-contexte-mini.webp" alt="Le point de départ : l&#x27;existant du client, ses quatre besoins et les contraintes de délai, de budget et de technologies." loading="lazy" width="560" height="350"></a><span>Le point de départ : l'existant du client, ses quatre besoins et les contraintes de délai, de budget et de technologies.</span></li>
+              <li data-competence="4.1"><a href="images/gestion-projet-wbs.webp"><img src="images/gestion-projet-wbs-mini.webp" alt="Le WBS : le projet découpé en cinq lots et en tâches chiffrées, soit 15,5 jours-homme au total." loading="lazy" width="560" height="350"></a><span>Le WBS : le projet découpé en cinq lots et en tâches chiffrées, soit 15,5 jours-homme au total.</span></li>
+              <li data-competence="4.2"><a href="images/gestion-projet-pert.webp"><img src="images/gestion-projet-pert-mini.webp" alt="Le réseau PERT : l&#x27;enchaînement des tâches fait apparaître un chemin critique de 13 jours, et ce qui peut être mené en parallèle." loading="lazy" width="560" height="350"></a><span>Le réseau PERT : l'enchaînement des tâches fait apparaître un chemin critique de 13 jours, et ce qui peut être mené en parallèle.</span></li>
+              <li data-competence="4.2"><a href="images/gestion-projet-gantt.webp"><img src="images/gestion-projet-gantt-mini.webp" alt="Le diagramme de Gantt : affectation des tâches, jalons et dépendances sur quatre semaines." loading="lazy" width="560" height="350"></a><span>Le diagramme de Gantt : affectation des tâches, jalons et dépendances sur quatre semaines.</span></li>
+              <li data-competence="4.3"><a href="images/gestion-projet-devis.webp"><img src="images/gestion-projet-devis-mini.webp" alt="Le chiffrage : matériel, licences et temps humain, contrôlés face au plafond de 10 000 € fixé par le client." loading="lazy" width="560" height="350"></a><span>Le chiffrage : matériel, licences et temps humain, contrôlés face au plafond de 10 000 € fixé par le client.</span></li>
+              <li data-competence="4.3"><a href="images/gestion-projet-bilan.webp"><img src="images/gestion-projet-bilan-mini.webp" alt="Le bilan présenté en conclusion : les quatre besoins couverts, 13 jours au lieu d&#x27;un mois et le budget tenu." loading="lazy" width="560" height="350"></a><span>Le bilan présenté en conclusion : les quatre besoins couverts, 13 jours au lieu d'un mois et le budget tenu.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          <article class="real reveal" id="initiation-a-docker" data-competences="1.1 1.2 1.4 2.2 5.1 5.2 6.1">
+            <div class="real-head">
+              <h3>Initiation à Docker</h3>
+              <span class="real-periode">11/26</span>
+            </div>
+            <ul class="tags"><li>Docker Desktop</li><li>Docker Compose</li><li>Portainer</li></ul>
+<div class="real-texte">
+              <p>TP de conteneurisation, de Docker Desktop à Portainer. Premier conteneur nginx, puis persistance des données par bind mount et par volume nommé, déploiement de WordPress et de sa base, passage en ligne de commande, création d'une image avec un Dockerfile et publication sur Docker Hub, stack complète avec Docker Compose, et enfin Nextcloud déployé depuis Portainer. Le fil conducteur est la persistance : vérifier à chaque étape qu'un conteneur supprimé puis recréé retrouve bien ses données.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.1"><a href="images/docker-conteneurs.webp"><img src="images/docker-conteneurs-mini.webp" alt="Extrait du support de TP : le recensement des conteneurs de la stack, avec leur image, leur état et les ports publiés." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : le recensement des conteneurs de la stack, avec leur image, leur état et les ports publiés.</span></li>
+              <li data-competence="1.4"><a href="images/docker-volumes.webp"><img src="images/docker-volumes-mini.webp" alt="Extrait du support de TP : bind mount ou volume nommé, les deux façons de faire survivre les données à la suppression d&#x27;un conteneur." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : bind mount ou volume nommé, les deux façons de faire survivre les données à la suppression d'un conteneur.</span></li>
+              <li data-competence="2.2"><a href="images/docker-wordpress.webp"><img src="images/docker-wordpress-mini.webp" alt="Extrait du support de TP : WordPress et sa base MariaDB, chacun dans son conteneur, reliés par le réseau Docker et exposés sur des ports distincts." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : WordPress et sa base MariaDB, chacun dans son conteneur, reliés par le réseau Docker et exposés sur des ports distincts.</span></li>
+              <li data-competence="5.1"><a href="images/docker-compose-up.webp"><img src="images/docker-compose-up-mini.webp" alt="Extrait du support de TP : la stack démarrée par Docker Compose, puis vérifiée conteneur par conteneur." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : la stack démarrée par Docker Compose, puis vérifiée conteneur par conteneur.</span></li>
+              <li data-competence="5.2"><a href="images/docker-stack.webp"><img src="images/docker-stack-mini.webp" alt="Extrait du support de TP : la stack d&#x27;hébergement déployée en une commande : SFTP, Apache/PHP, phpMyAdmin et MariaDB sur un réseau interne." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : la stack d'hébergement déployée en une commande : SFTP, Apache/PHP, phpMyAdmin et MariaDB sur un réseau interne.</span></li>
+              <li data-competence="5.2"><a href="images/docker-nextcloud.webp"><img src="images/docker-nextcloud-mini.webp" alt="Extrait du support de TP : Nextcloud en service, déployé depuis Portainer." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : Nextcloud en service, déployé depuis Portainer.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          <article class="real reveal" id="tp-glpi-assistance-et-inventaire" data-competences="1.1 1.2 1.4 2.1 2.2 5.3 6.1">
+            <div class="real-head">
+              <h3>TP GLPI : assistance et inventaire</h3>
+              <span class="real-periode">10/26</span>
+            </div>
+            <ul class="tags"><li>GLPI</li><li>Docker</li></ul>
+<div class="real-texte">
+              <p>Mise en situation sur GLPI, dans la peau d'un technicien support N1 d'une entreprise de logistique. Côté assistance : tri des tickets du matin en recalculant la priorité à partir de l'impact et de l'urgence, résolution appuyée sur la base de connaissances, reprise du dossier d'un collègue absent, circuit de validation d'un accès sensible, rattachement d'incidents répétés à un problème, puis lecture des statistiques du service. Côté inventaire : fiche détaillée d'un poste, tableau de bord du parc, repérage des machines obsolètes, d'un logiciel vulnérable et des garanties expirées.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.1"><a href="images/glpi-fiche-poste.webp"><img src="images/glpi-fiche-poste-mini.webp" alt="Extrait du support de TP : la fiche d&#x27;un poste, remontée automatiquement par l&#x27;agent GLPI. Système, composants, volumes et logiciels installés y figurent." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : la fiche d'un poste, remontée automatiquement par l'agent GLPI. Système, composants, volumes et logiciels installés y figurent.</span></li>
+              <li data-competence="1.1"><a href="images/glpi-tableau-bord.webp"><img src="images/glpi-tableau-bord-mini.webp" alt="Extrait du support de TP : le tableau de bord du parc, avec les rapports préparés sur les machines et les logiciels recensés." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : le tableau de bord du parc, avec les rapports préparés sur les machines et les logiciels recensés.</span></li>
+              <li data-competence="1.4"><a href="images/glpi-logiciel-vulnerable.webp"><img src="images/glpi-logiciel-vulnerable-mini.webp" alt="Extrait du support de TP : les versions d&#x27;un logiciel et les postes où elles sont installées, point de départ de la recherche de CVE." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : les versions d'un logiciel et les postes où elles sont installées, point de départ de la recherche de CVE.</span></li>
+              <li data-competence="1.4"><a href="images/glpi-garantie.webp"><img src="images/glpi-garantie-mini.webp" alt="Extrait du support de TP : l&#x27;onglet Gestion d&#x27;un poste, avec les dates de garantie, le type d&#x27;intervention et le fournisseur à contacter en cas de panne." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : l'onglet Gestion d'un poste, avec les dates de garantie, le type d'intervention et le fournisseur à contacter en cas de panne.</span></li>
+              <li data-competence="2.1"><a href="images/glpi-tickets-priorite.webp"><img src="images/glpi-tickets-priorite-mini.webp" alt="Extrait du support de TP : la file des tickets non attribués, triée par la priorité que GLPI calcule à partir de l&#x27;impact et de l&#x27;urgence." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : la file des tickets non attribués, triée par la priorité que GLPI calcule à partir de l'impact et de l'urgence.</span></li>
+              <li data-competence="2.1"><a href="images/glpi-validation.webp"><img src="images/glpi-validation-mini.webp" alt="Extrait du support de TP : le circuit de validation. Une demande d&#x27;accès à des données sensibles doit être approuvée par la responsable avant d&#x27;être traitée." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : le circuit de validation. Une demande d'accès à des données sensibles doit être approuvée par la responsable avant d'être traitée.</span></li>
+              <li data-competence="2.2"><a href="images/glpi-probleme-wifi.webp"><img src="images/glpi-probleme-wifi-mini.webp" alt="Extrait du support de TP : plusieurs incidents Wi-Fi récurrents rattachés à un même problème, pour traiter la cause au lieu des symptômes." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : plusieurs incidents Wi-Fi récurrents rattachés à un même problème, pour traiter la cause au lieu des symptômes.</span></li>
+              <li data-competence="5.3"><a href="images/glpi-libre-service.webp"><img src="images/glpi-libre-service-mini.webp" alt="Extrait du support de TP : le portail libre-service, où l&#x27;utilisateur consulte la FAQ avant de signaler un incident ou de demander un service." loading="lazy" width="560" height="350"></a><span>Extrait du support de TP : le portail libre-service, où l'utilisateur consulte la FAQ avant de signaler un incident ou de demander un service.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          </div>
+        </div>
+
+        <div class="groupe" data-groupe="Réalisations en milieu professionnel, 1re année">
+          <div class="groupe-head reveal">
+            <h3>En entreprise · 1re année</h3>
+            <p>Stage à l'ESN Groupe OPEN, mai et juin 2026.</p>
+          </div>
+          <div class="reals">
+          <article class="real reveal" id="scripts-python-objectif-creer-et-modifier-des-regles-de-flux" data-competences="1.2 1.4 1.5 2.1 2.2 4.1 4.2 4.3 5.1 5.2 5.3 6.1 6.4">
+            <div class="real-head">
+              <h3>Scripts python : objectif créer et modifier des règles de flux</h3>
+              <span class="real-periode">06/26</span>
+            </div>
+            
+<div class="real-texte">
+              <p>Mission confiée pendant le stage : automatiser l'écriture des règles de pare-feu à partir d'un tableau Excel rempli par les demandeurs. Le script classe chaque adresse dans son segment réseau, traduit les noms de services en numéros de port, et refuse les lignes incomplètes en indiquant précisément quoi corriger plutôt que de produire une règle fausse. Il a ensuite reçu une interface web Flask lancée par un simple double-clic, pour rester utilisable par des collègues non développeurs. Dans sa dernière version il gère les trois pare-feux du parc reliés en chaîne : un graphe de la topologie et un parcours en largeur déterminent les équipements traversés entre deux sites, puis un fichier de configuration est généré pour chacun, avec fusion des demandes qui empruntent le même passage.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="5.1"><a href="images/stage-flux-validation.webp"><img src="images/stage-flux-validation-mini.webp" alt="Le contrôle des formats de port : le script accepte « TCP/443 », « 443 » ou « SSH/22 », refuse le reste et signale la ligne fautive au lieu de générer une règle erronée." loading="lazy" width="560" height="350"></a><span>Le contrôle des formats de port : le script accepte « TCP/443 », « 443 » ou « SSH/22 », refuse le reste et signale la ligne fautive au lieu de générer une règle erronée.</span></li>
+              <li data-competence="5.3"><a href="images/stage-flux-interface.webp"><img src="images/stage-flux-interface-mini.webp" alt="L&#x27;interface web du générateur, lancée par un double-clic pour rester utilisable par des collègues non développeurs. Elle annonce le nombre de règles produites et liste les lignes du fichier Excel à corriger." loading="lazy" width="560" height="350"></a><span>L'interface web du générateur, lancée par un double-clic pour rester utilisable par des collègues non développeurs. Elle annonce le nombre de règles produites et liste les lignes du fichier Excel à corriger.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          <article class="real reveal" id="tp-ansible" data-competences="1.2 2.2 5.2 6.1">
+            <div class="real-head">
+              <h3>TP Ansible</h3>
+              <span class="real-periode">05/26</span>
+            </div>
+            
+<div class="real-texte">
+              <p>Travaux pratiques d'automatisation menés pendant le stage. Le premier monte quatre machines virtuelles, un contrôleur, deux serveurs web et une base de données, pour découvrir les playbooks et les handlers, ces actions déclenchées uniquement quand une configuration change. Le deuxième reprend l'exercice avec une arborescence différente, et m'a surtout appris à diagnostiquer une panne que j'avais moi-même provoquée en redémarrant mal un service. Le dernier pilote un pare-feu OPNsense par son API plutôt qu'en SSH, pour créer les alias et les règles de filtrage sans ouvrir l'interface graphique.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="1.2"><a href="images/stage-ansible-arborescence.webp"><img src="images/stage-ansible-arborescence-mini.webp" alt="L&#x27;arborescence du TP : rôles, tâches, handlers et modèles rangés selon la structure standard d&#x27;Ansible, celle qui rend un playbook lisible et réutilisable." loading="lazy" width="560" height="350"></a><span>L'arborescence du TP : rôles, tâches, handlers et modèles rangés selon la structure standard d'Ansible, celle qui rend un playbook lisible et réutilisable.</span></li>
+              <li data-competence="5.2"><a href="images/stage-ansible-opnsense.webp"><img src="images/stage-ansible-opnsense-mini.webp" alt="Les règles posées sur le pare-feu OPNsense par Ansible, via son API plutôt qu&#x27;en SSH : alias et filtrage créés sans ouvrir l&#x27;interface graphique." loading="lazy" width="560" height="350"></a><span>Les règles posées sur le pare-feu OPNsense par Ansible, via son API plutôt qu'en SSH : alias et filtrage créés sans ouvrir l'interface graphique.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          <article class="real reveal" id="script-python-detection-du-pays-d-ip" data-competences="1.2 2.2 2.3 5.1 6.1">
+            <div class="real-head">
+              <h3>Script python: Détection du pays d&#x27;IP</h3>
+              <span class="real-periode">06/26</span>
+            </div>
+            
+<div class="real-texte">
+              <p>Quand le prestataire de sécurité transmettait une liste d'adresses à bloquer, chacune devait être vérifiée à la main sur AbuseIPDB, soit vingt à trente minutes par alerte. Le script extrait les adresses du message, interroge l'API d'AbuseIPDB pour récupérer leur score de signalement, puis un service de géolocalisation pour le pays et la ville. Les adresses françaises sont affichées en dernier : une adresse française peu signalée est probablement une adresse du groupe, qu'il serait coûteux de bloquer par erreur. Une trentaine d'adresses sont traitées en moins de trente secondes.</p>
+            </div>
+
+            <!-- Captures : data-competence = sous-compétence justifiée par l'image (affichée dans la ligne correspondante de l'accordéon) -->
+            <ul class="real-captures">
+              <li data-competence="2.2"><a href="images/stage-ip-console.webp"><img src="images/stage-ip-console-mini.webp" alt="La sortie du script : pour chaque adresse signalée, le score de dangerosité relevé sur AbuseIPDB, le pays et la ville. Les adresses françaises sont placées en dernier pour être vérifiées avant tout blocage." loading="lazy" width="560" height="350"></a><span>La sortie du script : pour chaque adresse signalée, le score de dangerosité relevé sur AbuseIPDB, le pays et la ville. Les adresses françaises sont placées en dernier pour être vérifiées avant tout blocage.</span></li>
+            </ul>
+            <ul class="real-comp" aria-label="Compétences mobilisées"></ul>
+            <div class="real-liens">
+                
+              </div>
+          </article>
+          </div>
+        </div>
+
+        <div class="groupe" data-groupe="Réalisations en milieu professionnel, 2e année">
+          <div class="groupe-head reveal">
+            <h3>En entreprise · 2e année</h3>
+            <p>Stage de seconde année.</p>
+          </div>
+          <div class="reals">
+            <!-- À COMPLÉTER : ajouter ici les réalisations du stage de 2e année (copier une carte « real » ci-dessus) -->
+            <div class="real vide reveal">À venir : réalisations du stage de seconde année.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="synthese">
+      <div class="wrap">
+        <div class="table-head">
+          <div>
+            <p class="label reveal">Tableau de synthèse</p>
+            <h2 class="reveal">Toutes les réalisations, compétence par compétence.</h2>
+            <p class="intro reveal">Le tableau officiel de l'épreuve E5 est aussi téléchargeable au format Excel.</p>
+          </div>
+          <a class="btn reveal" href="documents/tableau-synthese-bierlaire.xlsx" download="Tableau_synthese_BIERLAIRE_Raphael.xlsx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Télécharger (.xlsx)
+          </a>
+        </div>
+      </div>
+      <div class="synthese-wrap reveal">
+        <div class="synthese-scroll" tabindex="0" role="region" aria-label="Tableau de synthèse, défilable horizontalement">
+          <table class="synthese" id="table-synthese"></table>
+        </div>
+        <p class="legende"><span>Cliquez sur un intitulé de colonne pour afficher la compétence et ce que j'ai réalisé.</span><span>La dernière ligne compte les réalisations par compétence ; <b>0</b> signale une compétence pas encore couverte.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Capture agrandie">
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+    <button type="button" class="zoom-fermer" aria-label="Fermer la capture">×</button>
+  </div>
+
+  <button type="button" class="haut" id="haut" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Raphaël Bierlaire</span>
+      <a href="index.html">← Retour au portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    /* Référentiel du bloc 1 (intitulés repris du tableau de synthèse officiel) */
+    var REF = {
+ "groupes": [
+  {
+   "n": 1,
+   "titre": "Gérer le patrimoine informatique"
+  },
+  {
+   "n": 2,
+   "titre": "Répondre aux incidents et aux demandes d'assistance et d'évolution"
+  },
+  {
+   "n": 3,
+   "titre": "Développer la présence en ligne de l'organisation"
+  },
+  {
+   "n": 4,
+   "titre": "Travailler en mode projet"
+  },
+  {
+   "n": 5,
+   "titre": "Mettre à disposition des utilisateurs un service informatique"
+  },
+  {
+   "n": 6,
+   "titre": "Organiser son développement professionnel"
+  }
+ ],
+ "sous": [
+  {
+   "code": "1.1",
+   "short": "Recenser les ressources",
+   "long": "Recenser et identifier les ressources numériques",
+   "groupe": 1
+  },
+  {
+   "code": "1.2",
+   "short": "Référentiels et normes",
+   "long": "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique",
+   "groupe": 1
+  },
+  {
+   "code": "1.3",
+   "short": "Habilitations",
+   "long": "Mettre en place et vérifier les niveaux d’habilitation associés à un service",
+   "groupe": 1
+  },
+  {
+   "code": "1.4",
+   "short": "Continuité de service",
+   "long": "Vérifier les conditions de la continuité d’un service informatique",
+   "groupe": 1
+  },
+  {
+   "code": "1.5",
+   "short": "Sauvegardes",
+   "long": "Gérer des sauvegardes",
+   "groupe": 1
+  },
+  {
+   "code": "2.1",
+   "short": "Suivre les demandes",
+   "long": "Collecter, suivre et orienter des demandes",
+   "groupe": 2
+  },
+  {
+   "code": "2.2",
+   "short": "Demandes réseau et système",
+   "long": "Traiter des demandes concernant les services réseau et système, applicatifs",
+   "groupe": 2
+  },
+  {
+   "code": "2.3",
+   "short": "Demandes applicatives",
+   "long": "Traiter des demandes concernant les applications",
+   "groupe": 2
+  },
+  {
+   "code": "3.1",
+   "short": "Image de l'organisation",
+   "long": "Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques",
+   "groupe": 3
+  },
+  {
+   "code": "3.2",
+   "short": "Référencement",
+   "long": "Référencer les services en ligne de l’organisation et mesurer leur visibilité",
+   "groupe": 3
+  },
+  {
+   "code": "3.3",
+   "short": "Évolution d'un site web",
+   "long": "Participer à l’évolution d’un site Web exploitant les données de l’organisation.",
+   "groupe": 3
+  },
+  {
+   "code": "4.1",
+   "short": "Analyser un projet",
+   "long": "Analyser les objectifs et les modalités d’organisation d’un projet",
+   "groupe": 4
+  },
+  {
+   "code": "4.2",
+   "short": "Planifier les activités",
+   "long": "Planifier les activités",
+   "groupe": 4
+  },
+  {
+   "code": "4.3",
+   "short": "Indicateurs et écarts",
+   "long": "Évaluer les indicateurs de suivi d’un projet et analyser les écarts",
+   "groupe": 4
+  },
+  {
+   "code": "5.1",
+   "short": "Tests d'intégration",
+   "long": "Réaliser les tests d’intégration et d’acceptation d’un service",
+   "groupe": 5
+  },
+  {
+   "code": "5.2",
+   "short": "Déployer un service",
+   "long": "Déployer un service",
+   "groupe": 5
+  },
+  {
+   "code": "5.3",
+   "short": "Accompagner les utilisateurs",
+   "long": "Accompagner les utilisateurs dans la mise en place d’un service",
+   "groupe": 5
+  },
+  {
+   "code": "6.1",
+   "short": "Environnement d'apprentissage",
+   "long": "Mettre en place son environnement d’apprentissage personnel",
+   "groupe": 6
+  },
+  {
+   "code": "6.2",
+   "short": "Veille",
+   "long": "Mettre en œuvre des outils et stratégies de veille informationnelle",
+   "groupe": 6
+  },
+  {
+   "code": "6.3",
+   "short": "Identité professionnelle",
+   "long": "Gérer son identité professionnelle",
+   "groupe": 6
+  },
+  {
+   "code": "6.4",
+   "short": "Projet professionnel",
+   "long": "Développer son projet professionnel",
+   "groupe": 6
+  }
+ ]
+};
+
+    (function () {
+      var groupes = {}; REF.groupes.forEach(function (g) { groupes[g.n] = g; });
+      var sous = {}; REF.sous.forEach(function (s) { sous[s.code] = s; });
+      function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+      // Lecture des réalisations depuis les cartes de la page
+      var reals = [].map.call(document.querySelectorAll('.real[data-competences]'), function (el) {
+        var per = el.querySelector('.real-periode');
+        return {
+          el: el, id: el.id,
+          titre: el.querySelector('h3').textContent.trim(),
+          periode: per && !per.classList.contains('a-completer') ? per.textContent.trim() : '',
+          groupe: el.closest('.groupe').getAttribute('data-groupe'),
+          comps: (el.getAttribute('data-competences') || '').split(/\s+/).filter(function (c) { return sous[c]; })
+        };
+      });
+
+      // Pastilles de compétences sur chaque carte
+      reals.forEach(function (r) {
+        var ul = r.el.querySelector('.real-comp');
+        r.comps.forEach(function (c) {
+          var li = document.createElement('li'), bt = document.createElement('button'), g = sous[c].groupe;
+          bt.type = 'button'; bt.textContent = c; bt.title = c + ' · ' + sous[c].long;
+          bt.setAttribute('aria-label', 'Compétence ' + c + ' : ' + sous[c].long + '. Voir le détail');
+          bt.style.setProperty('--c', 'var(--c' + g + ')'); bt.style.setProperty('--t', 'var(--t' + g + ')');
+          bt.addEventListener('click', function () { selectionner(g, c, true); });
+          li.appendChild(bt); ul.appendChild(li);
+        });
+      });
+
+      // Onglets et accordéon (tout reste dans la page, sans fenêtre pop-up)
+      // Nombre de captures qu'une réalisation apporte pour une sous-compétence donnée
+      function nbCaptures(r, code) {
+        return r.el.querySelectorAll('.real-captures li[data-competence="' + code + '"]').length;
+      }
+      // Les réalisations illustrées passent devant ; à nombre égal, l'ordre du tableau est conservé
+      function realsDe(code) {
+        return reals.filter(function (r) { return r.comps.indexOf(code) !== -1; })
+          .map(function (r, i) { return { r: r, i: i, n: nbCaptures(r, code) }; })
+          .sort(function (a, b) { return (b.n - a.n) || (a.i - b.i); })
+          .map(function (o) { return o.r; });
+      }
+      function realsDuGroupe(n) { return reals.filter(function (r) { return r.comps.some(function (c) { return sous[c].groupe === n; }); }); }
+      function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+      var onglets = [].slice.call(document.querySelectorAll('.onglet')), panneau = document.getElementById('panneau');
+      onglets.forEach(function (o) {
+        var n = +o.getAttribute('data-groupe'), k = realsDuGroupe(n).length;
+        o.querySelector('.onglet-compte').textContent = k + ' réalisation' + (k > 1 ? 's' : '');
+      });
+      function preuve(r, code) {
+        var li = el('li', 'preuve'), head = el('div', 'preuve-head');
+        head.appendChild(el('h4', '', r.titre));
+        var per = r.el.querySelector('.real-periode'); if (per) head.appendChild(per.cloneNode(true));
+        li.appendChild(head);
+        ['.tags', '.real-texte'].forEach(function (q) { var x = r.el.querySelector(q); if (x) li.appendChild(x.cloneNode(true)); });
+        // Captures qui justifient cette sous-compétence pour cette réalisation
+        var caps = [].filter.call(r.el.querySelectorAll('.real-captures li'), function (c) { return c.getAttribute('data-competence') === code; });
+        if (caps.length) {
+          var g = el('ul', 'preuve-captures');
+          caps.forEach(function (c) {
+            var a = c.querySelector('a'), item = el('li'), bt = el('button', 'capture');
+            bt.type = 'button'; bt.setAttribute('data-full', a.getAttribute('href'));
+            bt.setAttribute('aria-label', 'Agrandir la capture : ' + c.querySelector('span').textContent);
+            bt.appendChild(c.querySelector('img').cloneNode(true));
+            item.appendChild(bt); item.appendChild(el('span', 'capture-legende', c.querySelector('span').textContent));
+            g.appendChild(item);
+          });
+          li.appendChild(g); li.classList.add(caps.length >= 3 ? 'avec-captures' : 'peu-captures');
+        }
+        var liens = r.el.querySelector('.real-liens'); if (liens) li.appendChild(liens.cloneNode(true));
+        return li;
+      }
+      function selectionner(n, code, defiler) {
+        onglets.forEach(function (o) {
+          var on = +o.getAttribute('data-groupe') === n;
+          o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
+        });
+        var g = groupes[n];
+        panneau.style.setProperty('--c', 'var(--c' + n + ')'); panneau.style.setProperty('--t', 'var(--t' + n + ')');
+        panneau.setAttribute('aria-labelledby', 'onglet-' + n);
+        panneau.innerHTML = '';
+        var head = el('div', 'panneau-head');
+        head.appendChild(el('span', 'num', 'Compétence ' + n)); head.appendChild(el('h3', '', g.titre));
+        panneau.appendChild(head);
+        panneau.appendChild(el('p', 'panneau-aide', 'Ouvrez une ligne pour voir les réalisations correspondantes.'));
+        var cible = null;
+        REF.sous.filter(function (s) { return s.groupe === n; }).forEach(function (s, i) {
+          var liste = realsDe(s.code), d = el('details', 'accordeon'), sm = el('summary');
+          d.id = 'sc-' + s.code.replace('.', '-');
+          sm.appendChild(el('span', 'code', s.code)); sm.appendChild(el('span', 'lib', s.long));
+          sm.appendChild(el('span', 'nb' + (liste.length ? '' : ' zero'), liste.length ? liste.length + ' réalisation' + (liste.length > 1 ? 's' : '') : 'À compléter'));
+          d.appendChild(sm);
+          var corps = el('div', 'accordeon-corps'), ul = el('ul', 'preuves');
+          if (!liste.length) ul.appendChild(el('li', 'vide', 'Pas encore de réalisation pour cette compétence.'));
+          liste.forEach(function (r) { ul.appendChild(preuve(r, s.code)); });
+          corps.appendChild(ul); d.appendChild(corps);
+          if (code && s.code === code) { d.open = true; cible = d; }
+          // Une seule ligne ouverte à la fois
+          d.addEventListener('toggle', function () { if (d.open) panneau.querySelectorAll('details[open]').forEach(function (x) { if (x !== d) x.open = false; }); });
+          panneau.appendChild(d);
+        });
+        if (defiler) {
+          (code && cible ? cible : document.getElementById('bulles')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      onglets.forEach(function (o, i) {
+        o.addEventListener('click', function () {
+          selectionner(+o.getAttribute('data-groupe'));
+          // Sur petit écran, amener le détail à l'écran s'il est en dessous
+          if (panneau.getBoundingClientRect().top > innerHeight * 0.7) panneau.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        o.addEventListener('keydown', function (e) {
+          var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? onglets.length - 1 : null;
+          if (j === null) return; e.preventDefault(); j = (j + onglets.length) % onglets.length;
+          onglets[j].focus(); selectionner(+onglets[j].getAttribute('data-groupe'));
+        });
+      });
+      selectionner(1);
+      var zoom = document.getElementById('zoom'), zoomImg = zoom.querySelector('img'), zoomLeg = zoom.querySelector('figcaption'), dernier = null;
+      function fermerZoom() { zoom.hidden = true; zoomImg.src = ''; document.body.style.overflow = ''; if (dernier) dernier.focus(); }
+      panneau.addEventListener('click', function (e) {
+        var bt = e.target.closest('.capture'); if (!bt) return;
+        dernier = bt; zoomImg.src = bt.getAttribute('data-full'); zoomImg.alt = bt.querySelector('img').alt;
+        zoomLeg.textContent = bt.parentNode.querySelector('.capture-legende').textContent;
+        zoom.hidden = false; document.body.style.overflow = 'hidden'; zoom.querySelector('button').focus();
+      });
+      zoom.addEventListener('click', fermerZoom);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !zoom.hidden) fermerZoom(); });
+      function surligner(id) {
+        var e = document.getElementById(id); if (!e) return;
+        e.classList.add('surligne'); setTimeout(function () { e.classList.remove('surligne'); }, 2200);
+      }
+
+      // Tableau de synthèse
+      var table = document.getElementById('table-synthese'), cols = REF.sous;
+      var h = '<thead><tr><th class="col-real" rowspan="2">Réalisations professionnelles</th><th class="col-per" rowspan="2">Période</th>';
+      REF.groupes.forEach(function (g) {
+        var k = cols.filter(function (s) { return s.groupe === g.n; }).length;
+        h += '<th class="g" colspan="' + k + '" style="--c:var(--c' + g.n + ');--t:var(--t' + g.n + ')">' + g.titre + '</th>';
+      });
+      h += '</tr><tr>';
+      cols.forEach(function (s) { h += '<th class="s" data-code="' + s.code + '" tabindex="0" role="button" title="' + s.code + ' · ' + s.long.replace(/"/g, '&quot;') + '"><span>' + s.short + '</span><small style="--c:var(--c' + s.groupe + ')">' + s.code + '</small></th>'; });
+      h += '</tr></thead><tbody>';
+      var dernier = null, nbCol = cols.length + 2;
+      document.querySelectorAll('.groupe').forEach(function (gr) {
+        var nom = gr.getAttribute('data-groupe'), lignes = reals.filter(function (r) { return r.groupe === nom; });
+        h += '<tr class="sep"><td class="col-real" colspan="' + nbCol + '">' + esc(nom) + '</td></tr>';
+        if (!lignes.length) h += '<tr><td class="col-real" style="color:var(--muted);font-style:italic">À venir</td><td class="col-per"></td>' + cols.map(function () { return '<td class="coche"></td>'; }).join('') + '</tr>';
+        lignes.forEach(function (r) {
+          h += '<tr><td class="col-real"><span data-cible="' + r.id + '"></span></td><td class="col-per">' + esc(r.periode) + '</td>';
+          cols.forEach(function (s) {
+            h += '<td class="coche" style="--c:var(--c' + s.groupe + ');--t:var(--t' + s.groupe + ')">' + (r.comps.indexOf(s.code) !== -1 ? '<span title="' + s.code + '">✓</span>' : '') + '</td>';
+          });
+          h += '</tr>';
+        });
+      });
+      h += '</tbody><tfoot><tr><td class="col-real">Réalisations par compétence</td><td class="col-per"></td>';
+      cols.forEach(function (s) {
+        var k = reals.filter(function (r) { return r.comps.indexOf(s.code) !== -1; }).length;
+        h += '<td class="' + (k ? '' : 'zero') + '" title="' + s.code + ' : ' + k + ' réalisation(s)">' + k + '</td>';
+      });
+      table.innerHTML = h + '</tr></tfoot>';
+      table.querySelectorAll('th.s[data-code]').forEach(function (th) {
+        var c = th.getAttribute('data-code');
+        th.addEventListener('click', function () { selectionner(sous[c].groupe, c, true); });
+        th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectionner(sous[c].groupe, c, true); } });
+      });
+      // Titres insérés en texte (pas en HTML) pour éviter toute injection
+      table.querySelectorAll('td.col-real span[data-cible]').forEach(function (sp) {
+        var r = reals.filter(function (x) { return x.id === sp.getAttribute('data-cible'); })[0]; sp.textContent = r.titre;
+      });
+
+      // Apparition au défilement
+      var items = document.querySelectorAll('.reveal');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+      var header = document.getElementById('top');
+      window.addEventListener('scroll', function () { header.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+      // 6. Menu hamburger (téléphone) et flèche de retour en haut
+      var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+      function fermerMenu() { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('ouvert'); }
+      burger.addEventListener('click', function () {
+        var ouvert = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!ouvert));
+        menu.classList.toggle('ouvert', !ouvert);
+      });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) fermerMenu(); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('nav')) fermerMenu(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
+
+      var haut = document.getElementById('haut');
+      function majHaut() { haut.classList.toggle('visible', window.scrollY > 500); }
+      window.addEventListener('scroll', majHaut, { passive: true });
+      majHaut();
+      haut.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
